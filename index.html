@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SR Designers, Chettikulangara, Kerala — architectural planning, 2D floor plans, 3D exterior design, interiors and architectural visualization.">
+  <meta name="theme-color" content="#ffffff">
+  <title>SR DESIGNERS | Chettikulangara</title>
+  <style>
+    :root {
+      --orange: #ff7900;
+      --grey: #555555;
+      --dark: #292929;
+      --light: #f2f2f2;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 160px; }
+    main section[id] { scroll-margin-top: 160px; }
+    body { font-family: Arial, Helvetica, sans-serif; color: var(--grey); background: var(--white); line-height: 1.6; }
+    a { color: inherit; }
+    header {
+      position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.97);
+      display: flex; justify-content: space-between; align-items: center; gap: 24px;
+      padding: 12px 7% 12px 1%; border-bottom: 3px solid var(--orange);
+      box-shadow: 0 3px 16px rgba(0,0,0,.06);
+    }
+    .brand { display: flex; align-items: center; gap: 20px; text-decoration: none; flex-shrink: 0; }
+    .brand img { display: block; width: 100px; height: auto; max-height: none; object-fit: contain; }
+    .brand-copy { display: flex; flex-direction: column; justify-content: flex-end; align-self: stretch; padding: 0 0 2px; gap: 0; white-space: nowrap; }
+    .brand-name { color: #585858; font-size: clamp(25px, 3vw, 34px); font-weight: 800; line-height: 1.08; letter-spacing: .2px; }
+    .brand-name span { color: #ff6a00; }
+    .brand-slogan { color: #585858; font-size: clamp(12px, 1.45vw, 17px); font-weight: 800; line-height: 1.2; letter-spacing: 0; }
+    .brand-slogan span { color: #ff6a00; }
+    nav { display: flex; flex-wrap: wrap; gap: 22px; }
+    nav a { color: var(--grey); text-decoration: none; font-size: 13px; font-weight: 700; letter-spacing: .5px; }
+    nav a:hover { color: var(--orange); }
+    .hero {
+      min-height: 590px; display: flex; align-items: center; padding: 80px 9%; color: white;
+      background: linear-gradient(90deg, rgba(25,25,25,.86), rgba(25,25,25,.25)),
+      url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1800') center/cover;
+      border-bottom: 6px solid var(--orange);
+    }
+    .hero-content { max-width: 680px; }
+    .eyebrow { color: #ff9a3d; font-size: 13px; font-weight: 700; letter-spacing: 4px; }
+    h1 { font-size: clamp(42px, 7vw, 76px); line-height: 1.08; margin: 20px 0; }
+    .hero p { color: #eeeeee; max-width: 570px; line-height: 1.85; }
+    .btn { display: inline-block; margin: 24px 12px 0 0; padding: 14px 23px; border-radius: 3px; background: var(--orange); color: white; text-decoration: none; font-weight: 700; transition: .2s; }
+    .btn:hover { background: #e56800; transform: translateY(-2px); }
+    section { padding: 82px 8%; }
+    .heading { text-align: center; margin-bottom: 42px; }
+    .heading small { color: var(--orange); font-weight: 700; letter-spacing: 3px; }
+    .heading h2 { color: var(--dark); font-size: clamp(28px, 4vw, 38px); margin-top: 10px; }
+    .about { text-align: center; background: var(--light); }
+    .about p { max-width: 820px; margin: 14px auto; line-height: 1.9; }
+    .about strong { color: var(--orange); }
+    .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; }
+    .service { background: var(--light); padding: 30px; border-left: 5px solid var(--orange); border-radius: 4px; }
+    .service .num { color: var(--orange); font-size: 31px; font-weight: 800; }
+    .service h3 { color: var(--dark); margin: 12px 0; }
+    .service p { font-size: 14px; line-height: 1.8; }
+    .projects { background: var(--light); }
+    .section-intro { max-width: 650px; margin: 12px auto 0; color: #777; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .project-card { min-width: 0; background: white; border-radius: 6px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.07); transition: transform .2s, box-shadow .2s; }
+    .project-card:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(0,0,0,.12); }
+    .project-image { display: block; position: relative; width: 100%; border: 0; padding: 0; background: #222; cursor: zoom-in; overflow: hidden; }
+    .project-image img { display: block; width: 100%; height: 285px; object-fit: cover; transition: transform .35s; }
+    .project-card:hover .project-image img { transform: scale(1.035); }
+    .view-label { position: absolute; right: 12px; bottom: 12px; padding: 7px 10px; color: white; background: rgba(25,25,25,.78); font-size: 10px; font-weight: 700; letter-spacing: 1px; }
+    .gallery figcaption { display: flex; flex-direction: column; gap: 3px; padding: 16px 17px 18px; color: var(--dark); }
+    .gallery figcaption strong { font-size: 16px; }
+    .gallery figcaption span { color: #888; font-size: 12px; font-weight: 400; }
+    .note { text-align: center; color: #888; font-size: 12px; margin-top: 24px; }
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.94); align-items: center; justify-content: center; padding: 30px; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 86vh; object-fit: contain; }
+    .lightbox-close { position: absolute; top: 15px; right: 24px; border: 0; background: transparent; color: white; font-size: 38px; cursor: pointer; }
+
+    .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); border: 0; border-radius: 50%; width: 48px; height: 48px; color: #fff; background: rgba(255,121,0,.9); font-size: 22px; cursor: pointer; }
+    .lightbox-prev { left: 18px; }
+    .lightbox-next { right: 18px; }
+    .lightbox img { cursor: zoom-out; }
+    @media (max-width: 600px) {
+      .lightbox-nav { width: 40px; height: 40px; font-size: 18px; }
+      .lightbox-prev { left: 8px; }
+      .lightbox-next { right: 8px; }
+    }
+    .lightbox-title { position: absolute; bottom: 12px; left: 0; right: 0; color: white; text-align: center; font-size: 14px; }
+    .contact { background: var(--dark); color: white; text-align: center; border-top: 6px solid var(--orange); }
+    .contact .heading h2 { color: white; }
+    .contact p { color: #eeeeee; margin: 12px 0; line-height: 1.9; }
+    footer { background: #202020; color: #cccccc; text-align: center; padding: 25px 15px; font-size: 13px; border-top: 3px solid var(--orange); }
+    footer strong { color: var(--orange); }
+    @media (max-width: 760px) {
+      header { position: static; flex-direction: column; padding: 12px 5%; }
+      .brand { gap: 12px; }
+      .brand img { width: 82px; height: auto; max-height: none; }
+      .brand-name { font-size: clamp(23px, 5vw, 30px); }
+      .brand-slogan { font-size: clamp(11px, 2.7vw, 15px); }
+      html { scroll-padding-top: 0; }
+      main section[id] { scroll-margin-top: 0; }
+      nav { justify-content: center; gap: 12px 18px; }
+      .hero { min-height: 500px; padding: 60px 7%; background-position: 58% center; }
+      section { padding: 62px 6%; }
+      .gallery { grid-template-columns: 1fr; gap: 18px; }
+      .project-image img { height: auto; max-height: 360px; object-fit: cover; }
+      .lightbox { padding: 12px; }
+    }
+
+    .stats-band { background:#242424; color:#fff; padding:42px 8%; display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:22px; text-align:center; }
+    .stat-item { padding:8px 12px; border-right:1px solid rgba(255,255,255,.18); }
+    .stat-item:last-child { border-right:0; }
+    .stat-number { display:block; color:var(--orange); font-size:clamp(32px,5vw,48px); font-weight:800; line-height:1.15; }
+    .stat-label { display:block; margin-top:8px; color:#eee; font-size:12px; letter-spacing:1.5px; font-weight:700; }
+    .project-info { padding:0 17px 20px; display:grid; gap:9px; color:#555; font-size:13px; }
+    .project-info p { margin:0; line-height:1.55; }
+    .project-info strong { color:#292929; }
+    .project-tag { display:inline-block; width:max-content; padding:4px 9px; background:#fff1e5; color:#bd5900; border-radius:20px; font-size:10px; font-weight:800; letter-spacing:.8px; text-transform:uppercase; }
+    .project-note { background:#fff; border-left:4px solid var(--orange); padding:16px 18px; margin:26px auto 0; max-width:900px; color:#666; font-size:13px; }
+    @media(max-width:600px){ .stat-item{border-right:0;border-bottom:1px solid rgba(255,255,255,.18);padding:15px} .stat-item:last-child{border-bottom:0} }
+
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="SR Designers home">
+      <img src="assets/sr-designers-logo.webp" alt="SR Designers logo">
+      <span class="brand-copy">
+        <span class="brand-name"><span>SR</span> Designers</span>
+        <span class="brand-slogan"><span>I</span>nspired <span>D</span>esign for <span>F</span>uture</span>
+      </span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#home">HOME</a>
+      <a href="#about">ABOUT</a>
+      <a href="#services">SERVICES</a>
+      <a href="#projects">PROJECTS</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">ARCHITECTURE • DESIGN • VISUALIZATION</div>
+        <h1>DESIGNING<br>YOUR DREAMS.</h1>
+        <p>Creative architectural planning, modern 3D elevation design and beautiful interior visualization. We turn your ideas into inspiring, functional spaces.</p>
+        <a class="btn" href="#contact">START YOUR PROJECT</a>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="heading"><small>WHO WE ARE</small><h2>ABOUT SR DESIGNERS</h2></div>
+      <p>SR Designers is an architectural design studio based in Chettikulangara, Mavelikara, Kerala. We focus on creative design, thoughtful planning and detailed visualization to help clients bring their dream spaces to life.</p>
+      <p><strong>Inspired Design for Future.</strong></p>
+    </section>
+
+    <section class="stats-band" aria-label="SR Designers achievements">
+      <div class="stat-item"><span class="stat-number">166</span><span class="stat-label">PROJECTS COMPLETED</span></div>
+      <div class="stat-item"><span class="stat-number">10</span><span class="stat-label">FEATURED PROJECTS</span></div>
+      <div class="stat-item"><span class="stat-number">4</span><span class="stat-label">DESIGN SERVICES</span></div>
+    </section>
+
+    <section id="services">
+      <div class="heading"><small>WHAT WE DO</small><h2>OUR SERVICES</h2></div>
+      <div class="services">
+        <article class="service"><div class="num">01</div><h3>2D Architectural Plans</h3><p>Professional floor plans and architectural drawings for residential and building projects.</p></article>
+        <article class="service"><div class="num">02</div><h3>3D Exterior Design</h3><p>Modern and attractive 3D home elevation concepts to help you visualize your future home.</p></article>
+        <article class="service"><div class="num">03</div><h3>Interior Design</h3><p>Thoughtful interior concepts designed around comfort, function and your preferred style.</p></article>
+        <article class="service"><div class="num">04</div><h3>3D Visualization</h3><p>Realistic architectural visual presentations that bring design ideas to life.</p></article>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="heading"><small>SELECTED WORKS</small><h2>OUR PROJECTS</h2>
+        <p class="section-intro">Explore selected residential design and visualization work. Our portfolio highlights a selection of projects from 166 completed projects.</p>
+      </div>
+      <div class="gallery">
+        <figure class="project-card">
+          <button class="project-image" type="button" aria-label="View Tropical Family Residence" onclick="openProjectImage('assets/projects/project-01.webp', 'Tropical Family Residence')">
+            <img src="assets/projects/project-01.webp" alt="Tropical Family Residence" loading="lazy">
+            <span class="view-label">VIEW PROJECT <span aria-hidden="true">↗</span></span>
+          </button>
+          <figcaption><strong>Tropical Family Residence</strong><span>Two-storey residence</span></figcaption>
+          <div class="project-info">
+            <span class="project-tag">Residential design</span>
+            <p><strong>Project type:</strong> Two-storey residence</p>
+            <p><strong>Design scope:</strong> Exterior architecture & 3D visualization</p>
+            <p><strong>Client:</strong> Client name to be added</p>
+            <p><strong>Project location:</strong> Location to be added</p>
+          </div>
+        </figure>
+        <figure class="project-card">
+          <button class="project-image" type="button" aria-label="View Contemporary Residence" onclick="openProjectImage('assets/projects/project-02.webp', 'Contemporary Residence')">
+            <img src="assets/projects/project-02.webp" alt="Contemporary Residence" loading="lazy">
+            <span class="view-label">VIEW PROJECT <span aria-hidden="true">↗</span></span>
+          </button>
+          <figcaption><strong>Contemporary Residence</strong><span>Modern façade</span></figcaption>
+          <div class="project-info">
+            <span class="project-tag">Residential design</span>
+            <p><strong>Project type:</strong> Modern façade</p>
+            <p><strong>Design scope:</strong> Exterior design & evening visualization</p>
+            <p><strong>Client:</strong> Client name to be added</p>
+            <p><strong>Project location:</strong> Location to be added</p>
+          </div>
+        </figure>
+        <figure class="project-card">
+          <button class="project-image" type="button" aria-label="View Modern Two-Storey Home" onclick="openProjectImage('assets/projects/project-03.webp', 'Modern Two-Storey Home')">
+            <img src="assets/projects/project-03.webp" alt="Modern Two-Storey Home" loading="lazy">
+            <span class="view-label">VIEW PROJECT <span aria-hidden="true">↗</span></span>
+          </button>
+          <figcaption><strong>Modern Two-Storey Home</strong><span>Two-storey residential building</span></figcaption>
+          <div class="project-info">
+            <span class="project-tag">Residential design</span>
+            <p><strong>Project type:</strong> Two-storey residential building</p>
+            <p><strong>Design scope:</strong> Architectural design & exterior visualization</p>
+            <p><strong>Client:</strong> Client name to be added</p>
+            <p><strong>Project location:</strong> Location to be added</p>
+          </div>
+        </figure>
+        <figure class="project-card">
+          <button class="project-image" type="button" aria-label="View Minimalist Modern Villa" onclick="openProjectImage('assets/projects/project-04.webp', 'Minimalist Modern Villa')">
+            <img src="assets/projects/project-04.webp" alt="Minimalist Modern Villa" loading="lazy">
+            <span class="view-label">VIEW PROJECT <span aria-hidden="true">↗</span></span>
+          </button>
+          <figcaption><strong>Minimalist Modern Villa</strong><span>Contemporary villa</span></figcaption>
+          <div class="project-info">
+            <span class="project-tag">Villa design</span>
+            <p><strong>Project type:</strong> Contemporary villa</p>
+            <p><strong>Design scope:</strong> Minimalist exterior concept & daylight visualization</p>
+            <p><strong>Client:</strong> Client name to be added</p>
+            <p><strong>Project location:</strong> Location to be added</p>
+          </div>
+        </figure>
+        <figure class="project-card">
+          <button class="project-image" type="button" aria-label="View Modern Family Residence" onclick="openProjectImage('assets/projects/project-05.webp', 'Modern Family Residence')">
+            <img src="assets/projects/project-05.webp" alt="Modern Family Residence" loading="lazy">
+            <span class="view-label">VIEW PROJECT <span aria-hidden="true">↗</span></span>
+          </button>
+          <figcaption><strong>Modern Family Residence</strong><span>Family residence</span></figcaption>
+          <div class="project-info">
+            <span class="project-tag">Residential design</span>
+            <p><strong>Project type:</strong> Family residence</p>
+            <p><strong>Design scope:</strong> Residential architecture & exterior visualization</p>
+            <p><strong>Client:</strong> Client name to be added</p>
+            <p><strong>Project location:</strong> Location to be added</p>
+          </div>
+        </figure>
+        <figure class="project-card">
+          <button class="project-image" type="button" aria-label="View Kerala-Style Residence" onclick="openProjectImage('assets/projects/project-06.webp', 'Kerala-Style Residence')">
+            <img src="assets/projects/project-06.webp" alt="Kerala-Style Residence" loading="lazy">
+            <span class="view-label">VIEW PROJECT <span aria-hidden="true">↗</span></span>
+          </button>
+          <figcaption><strong>Kerala-Style Residence</strong><span>Traditional tiled-roof home</span></figcaption>
+          <div class="project-info">
+            <span class="project-tag">Traditional design</span>
+            <p><strong>Project type:</strong> Traditional tiled-roof home</p>
+            <p><strong>Design scope:</strong> Kerala-inspired architecture & exterior visualization</p>
+            <p><strong>Client:</strong> Client name to be added</p>
+            <p><strong>Project location:</strong> Location to be added</p>
+          </div>
+        </figure>
+        <figure class="project-card">
+          <button class="project-image" type="button" aria-label="View Kerala-Style Residence" onclick="openProjectImage('assets/projects/project-07.webp', 'Kerala-Style Residence')">
+            <img src="assets/projects/project-07.webp" alt="Kerala-Style Residence" loading="lazy">
+            <span class="view-label">VIEW PROJECT <span aria-hidden="true">↗</span></span>
+          </button>
+          <figcaption><strong>Kerala-Style Residence</strong><span>Alternative exterior perspective</span></figcaption>
+          <div class="project-info">
+            <span class="project-tag">Traditional design</span>
+            <p><strong>Project type:</strong> Alternative exterior perspective</p>
+            <p><strong>Design scope:</strong> Residential exterior design & visualization</p>
+            <p><strong>Client:</strong> Client name to be added</p>
+            <p><strong>Project location:</strong> Location to be added</p>
+          </div>
+        </figure>
+        <figure class="project-card">
+          <button class="project-image" type="button" aria-label="View Kerala-Style Residence" onclick="openProjectImage('assets/projects/project-08.webp', 'Kerala-Style Residence')">
+            <img src="assets/projects/project-08.webp" alt="Kerala-Style Residence" loading="lazy">
+            <span class="view-label">VIEW PROJECT <span aria-hidden="true">↗</span></span>
+          </button>
+          <figcaption><strong>Kerala-Style Residence</strong><span>Landscape approach</span></figcaption>
+          <div class="project-info">
+            <span class="project-tag">Traditional design</span>
+            <p><strong>Project type:</strong> Landscape approach</p>
+            <p><strong>Design scope:</strong> Exterior presentation & site/landscape visualization</p>
+            <p><strong>Client:</strong> Client name to be added</p>
+            <p><strong>Project location:</strong> Location to be added</p>
+          </div>
+        </figure>
+      </div>
+        <figure class="project-card">
+          <button class="project-image" type="button" aria-label="View Contemporary Single-Storey Residence" onclick="openProjectImage('assets/projects/project-09.webp', 'Contemporary Single-Storey Residence')">
+            <img src="assets/projects/project-09.webp" alt="Contemporary Single-Storey Residence" loading="lazy">
+            <span class="view-label">VIEW PROJECT <span aria-hidden="true">↗</span></span>
+          </button>
+          <figcaption><strong>Contemporary Single-Storey Residence</strong><span>Single-storey home</span></figcaption>
+          <div class="project-info">
+            <span class="project-tag">Residential design</span>
+            <p><strong>Project type:</strong> Single-storey home</p>
+            <p><strong>Design scope:</strong> Modern residential architecture & exterior visualization</p>
+            <p><strong>Client:</strong> Client name to be added</p>
+            <p><strong>Project location:</strong> Location to be added</p>
+          </div>
+        </figure>
+        <figure class="project-card">
+          <button class="project-image" type="button" aria-label="View Traditional Tropical Family Residence" onclick="openProjectImage('assets/projects/project-10.webp', 'Traditional Tropical Family Residence')">
+            <img src="assets/projects/project-10.webp" alt="Traditional Tropical Family Residence" loading="lazy">
+            <span class="view-label">VIEW PROJECT <span aria-hidden="true">↗</span></span>
+          </button>
+          <figcaption><strong>Traditional Tropical Family Residence</strong><span>Kerala-inspired tiled-roof home</span></figcaption>
+          <div class="project-info">
+            <span class="project-tag">Traditional design</span>
+            <p><strong>Project type:</strong> Kerala-inspired tiled-roof home</p>
+            <p><strong>Design scope:</strong> Tropical residential architecture & exterior visualization</p>
+            <p><strong>Client:</strong> Client name to be added</p>
+            <p><strong>Project location:</strong> Location to be added</p>
+          </div>
+        </figure>
+      <p class="note">Project images supplied by SR Designers. Select any image to view it larger.</p>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="heading"><small>GET IN TOUCH</small><h2>LET'S DESIGN YOUR DREAM</h2></div>
+      <p><strong>SR DESIGNERS</strong></p>
+      <p>Saritha Nivas, Kaitha South,<br>Chettikulangara, Mavelikara,<br>Alappuzha, Kerala – 690106, India</p>
+      <p>Phone: +91 90616 65665</p>
+      <a class="btn" href="https://wa.me/919061665665" target="_blank" rel="noopener">WHATSAPP US</a>
+      <a class="btn" href="tel:+919061665665">CALL NOW</a>
+    </section>
+  </main>
+
+  <footer>© 2026 <strong>SR DESIGNERS</strong> · CHETTIKULANGARA<br>ARCHITECTURE • CREATIVITY • EXCELLENCE</footer>
+
+  <!-- Project image viewer -->
+  <div class="lightbox" id="projectLightbox" role="dialog" aria-modal="true" aria-label="Project image viewer" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="Close image viewer" onclick="closeProjectImage()">&times;</button>
+    <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous project image" onclick="changeProjectImage(-1)">&#10094;</button>
+    <img id="lightboxImage" src="" alt="">
+    <button class="lightbox-nav lightbox-next" type="button" aria-label="Next project image" onclick="changeProjectImage(1)">&#10095;</button>
+    <div class="lightbox-title" id="lightboxTitle"></div>
+  </div>
+  <script>
+    const projectImages = [
+      { src: 'assets/projects/project-01.webp', title: "Project 01" },
+      { src: 'assets/projects/project-02.webp', title: "Project 02" },
+      { src: 'assets/projects/project-03.webp', title: "Project 03" },
+      { src: 'assets/projects/project-04.webp', title: "Project 04" },
+      { src: 'assets/projects/project-05.webp', title: "Project 05" },
+      { src: 'assets/projects/project-06.webp', title: "Project 06" },
+      { src: 'assets/projects/project-07.webp', title: "Project 07" },
+      { src: 'assets/projects/project-08.webp', title: "Project 08" },
+      { src: 'assets/projects/project-09.webp', title: "Project 09" },
+      { src: 'assets/projects/project-10.webp', title: "Project 10" }
+    ];
+    let currentProjectIndex = 0;
+    const projectLightbox = document.getElementById('projectLightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+
+    function showProjectImage(index) {
+      currentProjectIndex = (index + projectImages.length) % projectImages.length;
+      const project = projectImages[currentProjectIndex];
+      lightboxImage.src = project.src;
+      lightboxImage.alt = project.title;
+      lightboxTitle.textContent = project.title;
+      projectLightbox.classList.add('open');
+      projectLightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function openProjectImage(src, title) {
+      const found = projectImages.findIndex(project => project.src === src);
+      showProjectImage(found >= 0 ? found : 0);
+    }
+    function closeProjectImage() {
+      projectLightbox.classList.remove('open');
+      projectLightbox.setAttribute('aria-hidden', 'true');
+      lightboxImage.src = '';
+      document.body.style.overflow = '';
+    }
+    function changeProjectImage(direction) {
+      showProjectImage(currentProjectIndex + direction);
+    }
+    projectLightbox.addEventListener('click', event => {
+      if (event.target === projectLightbox) closeProjectImage();
+    });
+    document.addEventListener('keydown', event => {
+      if (!projectLightbox.classList.contains('open')) return;
+      if (event.key === 'Escape') closeProjectImage();
+      if (event.key === 'ArrowRight') changeProjectImage(1);
+      if (event.key === 'ArrowLeft') changeProjectImage(-1);
+    });
+  </script>
+</body>
+</html>
