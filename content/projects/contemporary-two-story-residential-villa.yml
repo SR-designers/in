@@ -13,7 +13,9 @@ description: >-
   bedrooms—two of which include attached toilets. The first floor houses a
   fourth bedroom, a common toilet, and a spacious open terrace ideal for outdoor
   living and relaxation
-cover: /assets/projects/04.png
+cover: /assets/projects/07.png
+gallery:
+  - /assets/projects/06-1.png
 plan_pdfs:
   - /content/plan-pdfs/SRd-RB-H082-AR-001_REV-0.pdf
 plan_pdf_pages: 2-4
