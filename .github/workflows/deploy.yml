@@ -73,7 +73,7 @@ jobs:
           const pdfSourceFolder = 'content/plan-pdfs';
           const pdfCache = new Map();
           const warnPdf = (value, message) => console.warn('Floor plan PDF ' + JSON.stringify(field(value)) + ': ' + message);
-          function pdfImages(value, mode) {
+          function pdfImages(value) {
             const clean = field(value).replace(/^\/+/, '');
             if (!clean.startsWith(pdfSourceFolder + '/') || !/\.pdf$/i.test(clean) || clean.split('/').some(p => !p || p === '.' || p === '..' || p.includes('\\'))) {
               warnPdf(value, 'invalid PDF path');
@@ -85,15 +85,14 @@ jobs:
               const actualFolder = fs.realpathSync(pdfSourceFolder);
               if (!stat.isFile() || !actual.startsWith(actualFolder + path.sep)) throw Error('not a regular PDF inside the plan library');
               if (stat.size > 20 * 1024 * 1024) throw Error('PDF exceeds 20 MB');
-              const selection = mode === 'all' ? 'all' : 'first-two';
-              const key = createHash('sha256').update(fs.readFileSync(clean)).update(selection + '-2400px-v1').digest('hex').slice(0,24);
+              const key = createHash('sha256').update(fs.readFileSync(clean)).update('all-pages-2400px-v2').digest('hex').slice(0,24);
               if (pdfCache.has(key)) return pdfCache.get(key);
               const info = execFileSync('pdfinfo', [clean], {encoding:'utf8', timeout:30000, windowsHide:true, env:{...process.env,LC_ALL:'C'}});
               const match = info.match(/^Pages:\s*(\d+)/m);
               const pages = match ? Number(match[1]) : 0;
               if (!Number.isSafeInteger(pages) || pages < 1) throw Error('unable to determine PDF page count');
-              const limit = Math.min(pages, selection === 'all' ? 50 : 2);
-              if (selection === 'all' && pages > limit) warnPdf(value, 'rendering the first 50 pages out of ' + pages);
+              const limit = Math.min(pages, 50);
+              if (pages > limit) warnPdf(value, 'rendering the first 50 pages out of ' + pages);
               const relative = 'assets/projects/generated-pdf-plans/' + key;
               const directory = path.join(output, relative);
               fs.mkdirSync(directory, {recursive:true});
@@ -123,7 +122,7 @@ jobs:
               project.gallery = (Array.isArray(data.gallery) ? data.gallery : []).map(imagePath).filter(Boolean);
               const planImages = (Array.isArray(data.plans) ? data.plans : []).map(imagePath).filter(Boolean);
               const pdfFiles = Array.isArray(data.plan_pdfs) ? data.plan_pdfs.slice(0,5) : (field(data.plan_pdfs) ? [data.plan_pdfs] : []);
-              const convertedPlans = pdfFiles.flatMap(pdf => pdfImages(pdf,data.plan_pdf_mode));
+              const convertedPlans = pdfFiles.flatMap(pdf => pdfImages(pdf));
               project.plans = [...new Set([...planImages,...convertedPlans])];
               project.featured = data.featured === true;
               projects.push(project);
