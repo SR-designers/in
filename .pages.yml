@@ -6,6 +6,13 @@ media:
     categories: [image]
     extensions: [jpg, jpeg, png, webp]
 
+  - name: floor-plan-pdfs
+    label: Floor plan PDFs
+    input: content/plan-pdfs
+    output: /content/plan-pdfs
+    categories: [document]
+    extensions: [pdf]
+
 content:
   - name: projects
     label: Projects
@@ -80,6 +87,28 @@ content:
           multiple:
             max: 12
           unique: true
+
+      - name: plan_pdfs
+        label: Floor Plan PDFs (automatic image conversion)
+        type: file
+        options:
+          media: floor-plan-pdfs
+          extensions: [pdf]
+          multiple:
+            max: 5
+          unique: true
+          maxsize: 20MB
+
+      - name: plan_pdf_mode
+        label: PDF pages to show
+        type: select
+        default: first-two
+        options:
+          values:
+            - value: first-two
+              label: First two pages
+            - value: all
+              label: All pages (up to 50 per PDF)
 
       - name: featured
         label: Featured project
