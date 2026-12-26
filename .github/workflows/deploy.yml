@@ -73,7 +73,38 @@ jobs:
           const pdfSourceFolder = 'content/plan-pdfs';
           const pdfCache = new Map();
           const warnPdf = (value, message) => console.warn('Floor plan PDF ' + JSON.stringify(field(value)) + ': ' + message);
-          function pdfImages(value) {
+          function pageSelection(value, total, pdf) {
+            const spec = field(value);
+            if (!spec || /^all$/i.test(spec)) {
+              const count = Math.min(total, 50);
+              if (total > count) warnPdf(pdf, 'rendering the first 50 pages out of ' + total);
+              return Array.from({length:count}, (_,i) => i+1);
+            }
+            const selected = new Set();
+            let capped = false;
+            for (const raw of spec.split(/[,;]/)) {
+              const token = raw.trim();
+              if (!token) continue;
+              const match = token.match(/^(\d+)(?:\s*[-–]\s*(\d+))?$/);
+              if (!match) { warnPdf(pdf, 'invalid page selection ' + JSON.stringify(token)); continue; }
+              const start = Number(match[1]);
+              const end = Number(match[2] || match[1]);
+              if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start < 1 || end < start || start > total) {
+                warnPdf(pdf, 'page selection out of range: ' + JSON.stringify(token));
+                continue;
+              }
+              if (end > total) warnPdf(pdf, 'page selection extends beyond page ' + total + ': ' + JSON.stringify(token));
+              for (let page = start; page <= Math.min(end,total); page++) {
+                if (selected.size >= 50 && !selected.has(page)) { capped = true; break; }
+                selected.add(page);
+              }
+              if (capped) break;
+            }
+            if (capped) warnPdf(pdf, 'only the first 50 selected pages will be rendered');
+            if (!selected.size) warnPdf(pdf, 'no valid pages selected; no PDF images will be published for this file');
+            return [...selected];
+          }
+          function pdfImages(value, selection) {
             const clean = field(value).replace(/^\/+/, '');
             if (!clean.startsWith(pdfSourceFolder + '/') || !/\.pdf$/i.test(clean) || clean.split('/').some(p => !p || p === '.' || p === '..' || p.includes('\\'))) {
               warnPdf(value, 'invalid PDF path');
@@ -85,21 +116,26 @@ jobs:
               const actualFolder = fs.realpathSync(pdfSourceFolder);
               if (!stat.isFile() || !actual.startsWith(actualFolder + path.sep)) throw Error('not a regular PDF inside the plan library');
               if (stat.size > 20 * 1024 * 1024) throw Error('PDF exceeds 20 MB');
-              const key = createHash('sha256').update(fs.readFileSync(clean)).update('all-pages-2400px-v2').digest('hex').slice(0,24);
-              if (pdfCache.has(key)) return pdfCache.get(key);
               const info = execFileSync('pdfinfo', [clean], {encoding:'utf8', timeout:30000, windowsHide:true, env:{...process.env,LC_ALL:'C'}});
               const match = info.match(/^Pages:\s*(\d+)/m);
               const pages = match ? Number(match[1]) : 0;
               if (!Number.isSafeInteger(pages) || pages < 1) throw Error('unable to determine PDF page count');
-              const limit = Math.min(pages, 50);
-              if (pages > limit) warnPdf(value, 'rendering the first 50 pages out of ' + pages);
+              const chosen = pageSelection(selection,pages,value);
+              if (!chosen.length) return [];
+              const key = createHash('sha256').update(fs.readFileSync(clean)).update('selected-pages-2400px-v3:' + chosen.join(',')).digest('hex').slice(0,24);
+              if (pdfCache.has(key)) return pdfCache.get(key);
               const relative = 'assets/projects/generated-pdf-plans/' + key;
               const directory = path.join(output, relative);
               fs.mkdirSync(directory, {recursive:true});
-              execFileSync('pdftoppm', ['-f','1','-l',String(limit),'-scale-to','2400','-png',clean,path.join(directory,'page')], {stdio:'pipe',timeout:240000,windowsHide:true,maxBuffer:4*1024*1024});
-              const files = fs.readdirSync(directory).filter(name => /^page-\d+\.png$/.test(name)).sort((a,b)=>Number(a.match(/\d+/)[0])-Number(b.match(/\d+/)[0]));
-              if(files.length !== limit) throw Error('expected ' + limit + ' converted page(s), received ' + files.length);
-              const images = files.map(name=>relative+'/'+name);
+              // Render only the requested pages, in the order entered in CMS.
+              const images = [];
+              for (const page of chosen) {
+                const basename = 'page-' + page;
+                const prefix = path.join(directory,basename);
+                execFileSync('pdftoppm', ['-f',String(page),'-l',String(page),'-singlefile','-scale-to','2400','-png',clean,prefix], {stdio:'pipe',timeout:60000,windowsHide:true,maxBuffer:4*1024*1024});
+                if (!fs.existsSync(prefix+'.png') || fs.statSync(prefix+'.png').size === 0) throw Error('rendered page ' + page + ' is missing');
+                images.push(relative+'/'+basename+'.png');
+              }
               pdfCache.set(key,images);
               console.log('Rendered ' + images.length + ' PDF page(s) for ' + JSON.stringify(clean));
               return images;
@@ -122,7 +158,7 @@ jobs:
               project.gallery = (Array.isArray(data.gallery) ? data.gallery : []).map(imagePath).filter(Boolean);
               const planImages = (Array.isArray(data.plans) ? data.plans : []).map(imagePath).filter(Boolean);
               const pdfFiles = Array.isArray(data.plan_pdfs) ? data.plan_pdfs.slice(0,5) : (field(data.plan_pdfs) ? [data.plan_pdfs] : []);
-              const convertedPlans = pdfFiles.flatMap(pdf => pdfImages(pdf));
+              const convertedPlans = pdfFiles.flatMap(pdf => pdfImages(pdf,data.plan_pdf_pages));
               project.plans = [...new Set([...planImages,...convertedPlans])];
               project.featured = data.featured === true;
               projects.push(project);
