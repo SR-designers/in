@@ -130,6 +130,9 @@
     .cms-image-stage img { display:block; max-width:100%; width:100%; max-height:67dvh; object-fit:contain; }
     .cms-image-stage button { position:absolute; top:50%; transform:translateY(-50%); border:0; border-radius:50%; width:44px; height:44px; background:rgba(255,121,0,.93); color:white; font-size:22px; cursor:pointer; }
     .cms-prev { left:5px; } .cms-next { right:5px; }
+    .cms-gallery-tabs { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:2px; }
+    .cms-gallery-tabs button { background:#353535; color:#eee; border:1px solid #666; border-radius:5px; padding:9px 14px; font:600 13px Arial, sans-serif; cursor:pointer; }
+    .cms-gallery-tabs button[aria-pressed="true"] { background:var(--orange); border-color:var(--orange); color:#fff; }
     .cms-photo-count { color:#efefef; font-size:13px; text-align:center; }
     .cms-details { padding:28px; overflow-wrap:anywhere; }
     .cms-dialog-close { display:block; margin-left:auto; border:0; background:#f2f2f2; color:#292929; border-radius:50%; width:40px; height:40px; font-size:27px; line-height:1; cursor:pointer; }
@@ -223,6 +226,10 @@
   <dialog class="cms-project-dialog" id="cmsProjectDialog" aria-labelledby="cmsProjectTitle">
     <div class="cms-dialog-layout">
       <div class="cms-photo-area" id="cmsPhotoArea">
+        <div class="cms-gallery-tabs" aria-label="Gallery type">
+          <button type="button" id="cmsPhotosTab" aria-pressed="true">Photographs</button>
+          <button type="button" id="cmsPlansTab" aria-pressed="false">Floor Plans</button>
+        </div>
         <div class="cms-image-stage">
           <img id="cmsPhoto" alt="">
           <button class="cms-prev" id="cmsPrev" type="button" aria-label="Previous photograph">&#10094;</button>
@@ -253,6 +260,9 @@
       const next = byId('cmsNext');
       const noPhoto = byId('cmsNoPhoto');
       const count = byId('cmsPhotoCount');
+      const photosTab = byId('cmsPhotosTab');
+      const plansTab = byId('cmsPlansTab');
+      let groups = {photos:[], plans:[]};
       let current = null, images = [], activeIndex = 0, returnFocus = null;
       let previousOverflow = '';
       const field = value => typeof value === 'string' || typeof value === 'number' ? String(value).trim() : '';
@@ -262,8 +272,20 @@
         if (!clean.startsWith('assets/projects/') || parts.some(p => !p || p === '.' || p === '..' || p.includes('\\'))) return '';
         return new URL(parts.map(encodeURIComponent).join('/'), document.baseURI).href;
       }
+      // Keep legacy floor plans visible even before moving them into the new CMS field.
+      const legacyPlanName = /(?:^|\/)(?:PLAN-1\.png|project-01-floor-plan\.webp|project-02-plan-[12]\.png|project-04-plan-[12]\.png)$/i;
+      function getGalleryGroups(project) {
+        const gallery = Array.isArray(project.gallery) ? project.gallery : [];
+        const suppliedPlans = Array.isArray(project.plans) ? project.plans : [];
+        const plans = [...new Set([...suppliedPlans, ...gallery.filter(p => legacyPlanName.test(field(p)))].map(assetUrl).filter(Boolean))];
+        const planSet = new Set(plans);
+        const cover = assetUrl(project.cover);
+        const photos = [...new Set([cover, ...gallery.map(assetUrl)].filter(url => url && (url === cover || !planSet.has(url))))];
+        return {photos, plans};
+      }
       function getImages(project) {
-        return [...new Set([project.cover, ...(Array.isArray(project.gallery) ? project.gallery : [])].map(assetUrl).filter(Boolean))];
+        const grouped = getGalleryGroups(project);
+        return [...grouped.photos, ...grouped.plans];
       }
       function node(tag, className, text) {
         const e = document.createElement(tag);
@@ -278,14 +300,14 @@
         photo.hidden = false;
         noPhoto.hidden = true;
         photo.src = images[activeIndex];
-        photo.alt = field(current.title) + ' – photograph ' + (activeIndex + 1);
+        photo.alt = field(current.title) + ' – gallery image ' + (activeIndex + 1);
         count.textContent = (activeIndex + 1) + ' / ' + images.length;
         [...thumbs.children].forEach((btn,i) => btn.setAttribute('aria-current', i === activeIndex ? 'true' : 'false'));
       }
       photo.addEventListener('error', () => { photo.hidden = true; noPhoto.hidden = false; });
       function open(project, trigger) {
         current = project;
-        images = getImages(project);
+        groups = getGalleryGroups(project);
         returnFocus = trigger;
         byId('cmsProjectTitle').textContent = field(project.title);
         const category = byId('cmsCategory');
@@ -301,6 +323,20 @@
           list.append(group);
         }
         byId('cmsDescription').textContent = field(project.description);
+        photosTab.hidden = groups.photos.length === 0;
+        plansTab.hidden = groups.plans.length === 0;
+        selectGallery(groups.photos.length ? 'photos' : 'plans');
+        previousOverflow = document.body.style.overflow;
+        dialog.showModal();
+        document.body.style.overflow = 'hidden';
+        byId('cmsClose').focus();
+      }
+      function selectGallery(type) {
+        if (!groups[type]) return;
+        images = groups[type];
+        activeIndex = 0;
+        photosTab.setAttribute('aria-pressed', type === 'photos' ? 'true' : 'false');
+        plansTab.setAttribute('aria-pressed', type === 'plans' ? 'true' : 'false');
         thumbs.replaceChildren();
         prev.hidden = next.hidden = images.length < 2;
         thumbs.hidden = images.length < 2;
@@ -315,11 +351,9 @@
         }
         if (images.length) displayImage(0);
         else { photo.removeAttribute('src'); photo.hidden = true; noPhoto.hidden = false; count.textContent = ''; }
-        previousOverflow = document.body.style.overflow;
-        dialog.showModal();
-        document.body.style.overflow = 'hidden';
-        byId('cmsClose').focus();
       }
+      photosTab.addEventListener('click', () => selectGallery('photos'));
+      plansTab.addEventListener('click', () => selectGallery('plans'));
       byId('cmsClose').addEventListener('click', () => dialog.close());
       prev.addEventListener('click', () => displayImage(activeIndex - 1));
       next.addEventListener('click', () => displayImage(activeIndex + 1));
