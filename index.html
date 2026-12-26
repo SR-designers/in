@@ -120,6 +120,38 @@
     .project-note { background:#fff; border-left:4px solid var(--orange); padding:16px 18px; margin:26px auto 0; max-width:900px; color:#666; font-size:13px; }
     @media(max-width:600px){ .stat-item{border-right:0;border-bottom:1px solid rgba(255,255,255,.18);padding:15px} .stat-item:last-child{border-bottom:0} }
 
+  
+    /* Pages CMS project viewer */
+    .cms-project-dialog { width:min(1100px, 94vw); max-height:92dvh; margin:auto; border:0; border-radius:8px; padding:0; background:white; color:var(--dark); box-shadow:0 20px 70px rgba(0,0,0,.35); overflow:auto; }
+    .cms-project-dialog::backdrop { background:rgba(0,0,0,.88); }
+    .cms-dialog-layout { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(260px,1fr); }
+    .cms-photo-area { min-width:0; padding:16px; background:#242424; display:flex; flex-direction:column; justify-content:center; gap:10px; }
+    .cms-image-stage { position:relative; min-height:230px; display:grid; place-items:center; }
+    .cms-image-stage img { display:block; max-width:100%; width:100%; max-height:67dvh; object-fit:contain; }
+    .cms-image-stage button { position:absolute; top:50%; transform:translateY(-50%); border:0; border-radius:50%; width:44px; height:44px; background:rgba(255,121,0,.93); color:white; font-size:22px; cursor:pointer; }
+    .cms-prev { left:5px; } .cms-next { right:5px; }
+    .cms-photo-count { color:#efefef; font-size:13px; text-align:center; }
+    .cms-details { padding:28px; overflow-wrap:anywhere; }
+    .cms-dialog-close { display:block; margin-left:auto; border:0; background:#f2f2f2; color:#292929; border-radius:50%; width:40px; height:40px; font-size:27px; line-height:1; cursor:pointer; }
+    .cms-details h2 { font-size:clamp(22px,3vw,30px); line-height:1.2; margin:10px 0 16px; }
+    .cms-details dl { display:grid; gap:10px; margin:16px 0; font-size:14px; }
+    .cms-details dt { font-weight:bold; color:var(--dark); }
+    .cms-details dd { color:var(--grey); margin:0; }
+    .cms-details-description { white-space:pre-wrap; font-size:14px; color:var(--grey); }
+    .cms-thumb-list { display:flex; gap:7px; overflow-x:auto; padding:2px; }
+    .cms-thumb-list button { flex:0 0 72px; border:2px solid transparent; background:#333; padding:0; border-radius:3px; cursor:pointer; }
+    .cms-thumb-list button[aria-current="true"] { border-color:var(--orange); }
+    .cms-thumb-list img { width:100%; height:52px; display:block; object-fit:cover; }
+    .cms-no-photo { min-height:200px; display:grid; place-items:center; color:#eee; font-size:13px; }
+    .cms-project-dialog [hidden] { display:none !important; }
+    @media(max-width:760px) {
+      .cms-project-dialog { max-height:94dvh; }
+      .cms-dialog-layout { display:flex; flex-direction:column; }
+      .cms-details { padding:18px; }
+      .cms-image-stage img { max-height:42dvh; }
+      .cms-image-stage { min-height:130px; }
+    }
+
   </style>
 </head>
 <body>
@@ -176,7 +208,7 @@
       <div class="heading"><small>SELECTED WORKS</small><h2>OUR PROJECTS</h2>
         <p class="section-intro">Explore selected residential design and visualization work. Our portfolio highlights a selection of projects from 166 completed projects.</p>
       </div>
-      <div class="gallery">
+      <div class="gallery" id="projectGallery">
         <figure class="project-card">
           <button class="project-image" type="button" aria-label="View Tropical Family Residence" onclick="openProjectImage('assets/projects/project-01.webp', 'Tropical Family Residence')">
             <img src="assets/projects/project-01.webp" alt="Tropical Family Residence" loading="lazy">
@@ -289,7 +321,6 @@
             <p><strong>Project location:</strong> Location to be added</p>
           </div>
         </figure>
-      </div>
         <figure class="project-card">
           <button class="project-image" type="button" aria-label="View Contemporary Single-Storey Residence" onclick="openProjectImage('assets/projects/project-09.webp', 'Contemporary Single-Storey Residence')">
             <img src="assets/projects/project-09.webp" alt="Contemporary Single-Storey Residence" loading="lazy">
@@ -318,6 +349,7 @@
             <p><strong>Project location:</strong> Location to be added</p>
           </div>
         </figure>
+      </div>
       <p class="note">Project images supplied by SR Designers. Select any image to view it larger.</p>
     </section>
 
@@ -392,5 +424,157 @@
       if (event.key === 'ArrowLeft') changeProjectImage(-1);
     });
   </script>
+
+  <dialog class="cms-project-dialog" id="cmsProjectDialog" aria-labelledby="cmsProjectTitle">
+    <div class="cms-dialog-layout">
+      <div class="cms-photo-area" id="cmsPhotoArea">
+        <div class="cms-image-stage">
+          <img id="cmsPhoto" alt="">
+          <button class="cms-prev" id="cmsPrev" type="button" aria-label="Previous photograph">&#10094;</button>
+          <button class="cms-next" id="cmsNext" type="button" aria-label="Next photograph">&#10095;</button>
+          <div class="cms-no-photo" id="cmsNoPhoto" hidden>Photograph unavailable</div>
+        </div>
+        <p class="cms-photo-count" id="cmsPhotoCount" aria-live="polite"></p>
+        <div class="cms-thumb-list" id="cmsThumbs" aria-label="Project photographs"></div>
+      </div>
+      <div class="cms-details">
+        <button type="button" class="cms-dialog-close" id="cmsClose" aria-label="Close project">&times;</button>
+        <span class="project-tag" id="cmsCategory"></span>
+        <h2 id="cmsProjectTitle"></h2>
+        <dl id="cmsProjectDetails"></dl>
+        <p class="cms-details-description" id="cmsDescription"></p>
+      </div>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      'use strict';
+      const byId = id => document.getElementById(id);
+      const grid = byId('projectGallery');
+      const dialog = byId('cmsProjectDialog');
+      const photo = byId('cmsPhoto');
+      const thumbs = byId('cmsThumbs');
+      const prev = byId('cmsPrev');
+      const next = byId('cmsNext');
+      const noPhoto = byId('cmsNoPhoto');
+      const count = byId('cmsPhotoCount');
+      let current = null, images = [], activeIndex = 0, returnFocus = null;
+      let previousOverflow = '';
+      const field = value => typeof value === 'string' || typeof value === 'number' ? String(value).trim() : '';
+      function assetUrl(value) {
+        const clean = field(value).replace(/^\/+/, '');
+        const parts = clean.split('/');
+        if (!clean.startsWith('assets/projects/') || parts.some(p => !p || p === '.' || p === '..' || p.includes('\\'))) return '';
+        return new URL(parts.map(encodeURIComponent).join('/'), document.baseURI).href;
+      }
+      function getImages(project) {
+        return [...new Set([project.cover, ...(Array.isArray(project.gallery) ? project.gallery : [])].map(assetUrl).filter(Boolean))];
+      }
+      function node(tag, className, text) {
+        const e = document.createElement(tag);
+        if (className) e.className = className;
+        if (text !== undefined) e.textContent = text;
+        return e;
+      }
+      const details = [ ['Client','client'], ['Project location','location'], ['Completion year','year'], ['Built-up area','area'], ['Services provided','scope'] ];
+      function displayImage(index) {
+        if (!images.length) return;
+        activeIndex = (index + images.length) % images.length;
+        photo.hidden = false;
+        noPhoto.hidden = true;
+        photo.src = images[activeIndex];
+        photo.alt = field(current.title) + ' – photograph ' + (activeIndex + 1);
+        count.textContent = (activeIndex + 1) + ' / ' + images.length;
+        [...thumbs.children].forEach((btn,i) => btn.setAttribute('aria-current', i === activeIndex ? 'true' : 'false'));
+      }
+      photo.addEventListener('error', () => { photo.hidden = true; noPhoto.hidden = false; });
+      function open(project, trigger) {
+        current = project;
+        images = getImages(project);
+        returnFocus = trigger;
+        byId('cmsProjectTitle').textContent = field(project.title);
+        const category = byId('cmsCategory');
+        category.textContent = field(project.category);
+        category.hidden = !category.textContent;
+        const list = byId('cmsProjectDetails');
+        list.replaceChildren();
+        for (const [label,key] of details) {
+          const value = field(project[key]);
+          if (!value) continue;
+          const group = node('div');
+          group.append(node('dt','',label),node('dd','',value));
+          list.append(group);
+        }
+        byId('cmsDescription').textContent = field(project.description);
+        thumbs.replaceChildren();
+        prev.hidden = next.hidden = images.length < 2;
+        thumbs.hidden = images.length < 2;
+        for (const [i,src] of images.entries()) {
+          const button = node('button');
+          button.type = 'button';
+          button.setAttribute('aria-label','Show photograph '+(i+1));
+          const img = node('img'); img.src = src; img.alt = ''; img.loading = 'lazy';
+          button.append(img);
+          button.addEventListener('click', () => displayImage(i));
+          thumbs.append(button);
+        }
+        if (images.length) displayImage(0);
+        else { photo.removeAttribute('src'); photo.hidden = true; noPhoto.hidden = false; count.textContent = ''; }
+        previousOverflow = document.body.style.overflow;
+        dialog.showModal();
+        document.body.style.overflow = 'hidden';
+        byId('cmsClose').focus();
+      }
+      byId('cmsClose').addEventListener('click', () => dialog.close());
+      prev.addEventListener('click', () => displayImage(activeIndex - 1));
+      next.addEventListener('click', () => displayImage(activeIndex + 1));
+      dialog.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft') { event.preventDefault(); displayImage(activeIndex - 1); }
+        if (event.key === 'ArrowRight') { event.preventDefault(); displayImage(activeIndex + 1); }
+      });
+      dialog.addEventListener('click', event => { if (event.target === dialog) { const r=dialog.getBoundingClientRect(); if(event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom) dialog.close(); } });
+      dialog.addEventListener('close', () => { document.body.style.overflow = previousOverflow; photo.removeAttribute('src'); if(returnFocus) returnFocus.focus(); });
+      function makeCard(project) {
+        const card = node('figure','project-card');
+        const button = node('button','project-image');
+        button.type = 'button';
+        button.setAttribute('aria-label','View '+field(project.title));
+        const url = getImages(project)[0];
+        const placeholder = node('div','cms-no-photo','View project details');
+        if (url) {
+          const img = node('img'); img.src = url; img.alt = field(project.title); img.loading = 'lazy';
+          img.addEventListener('error', () => img.replaceWith(placeholder), {once:true});
+          button.append(img);
+        } else button.append(placeholder);
+        button.append(node('span','view-label','VIEW PROJECT ↗'));
+        button.addEventListener('click', () => open(project,button));
+        const caption = node('figcaption');
+        caption.append(node('strong','',field(project.title)));
+        if (field(project.category)) caption.append(node('span','',field(project.category)));
+        const info = node('div','project-info');
+        if(project.featured === true) info.append(node('span','project-tag','Featured project'));
+        for (const [label,key] of details) {
+          const value = field(project[key]);
+          if (!value) continue;
+          const p = node('p'); p.append(node('strong','',label+': '), document.createTextNode(value)); info.append(p);
+        }
+        card.append(button,caption,info);
+        return card;
+      }
+      async function loadProjects() {
+        try {
+          const response = await fetch(new URL('projects.json',document.baseURI),{cache:'no-cache'});
+          if (!response.ok) throw Error('Project list unavailable: '+response.status);
+          const projects = await response.json();
+          if (!Array.isArray(projects)) throw Error('Invalid project list');
+          const fragment = document.createDocumentFragment();
+          for (const project of projects) if (project && field(project.title)) fragment.append(makeCard(project));
+          grid.prepend(fragment);
+        } catch(error) { console.warn('CMS projects could not be loaded; original portfolio remains available.',error); }
+      }
+      loadProjects();
+    })();
+  </script>
+
 </body>
 </html>
