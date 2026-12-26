@@ -1,0 +1,91 @@
+name: Deploy SR Designers website with Pages CMS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install YAML parser
+        run: npm install --no-audit --no-fund --ignore-scripts --no-save --no-package-lock yaml@2.8.1
+
+      - name: Build website and CMS project list
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import { parse } from 'yaml';
+
+          const output = '_site';
+          fs.mkdirSync(output, { recursive: true });
+          fs.copyFileSync('index.html', path.join(output, 'index.html'));
+          fs.cpSync('assets', path.join(output, 'assets'), { recursive: true });
+          fs.writeFileSync(path.join(output, '.nojekyll'), '');
+
+          const folder = 'content/projects';
+          const projects = [];
+          const field = (value) => typeof value === 'string' || typeof value === 'number' ? String(value).trim() : '';
+          const imagePath = value => {
+            const clean = field(value).replace(/^\/+/, '');
+            if (!clean.startsWith('assets/projects/') || clean.split('/').some(p => !p || p === '.' || p === '..' || p.includes('\\'))) return '';
+            if (!fs.existsSync(clean) || !fs.statSync(clean).isFile()) {
+              console.warn('Project photograph not found: ' + clean);
+              return '';
+            }
+            return clean;
+          };
+          if (fs.existsSync(folder)) {
+            for (const file of fs.readdirSync(folder, { withFileTypes: true }).sort((a,b) => a.name.localeCompare(b.name))) {
+              if (!file.isFile() || !/\.ya?ml$/i.test(file.name)) continue;
+              const data = parse(fs.readFileSync(path.join(folder, file.name), 'utf8'));
+              if (!data || !field(data.title)) {
+                console.warn('Skipping project without a title: ' + file.name);
+                continue;
+              }
+              const project = {};
+              for (const key of ['title','client','location','category','year','area','scope','description']) project[key] = field(data[key]);
+              project.cover = imagePath(data.cover);
+              project.gallery = (Array.isArray(data.gallery) ? data.gallery : []).map(imagePath).filter(Boolean);
+              project.featured = data.featured === true;
+              projects.push(project);
+            }
+          }
+          projects.sort((a,b) => Number(b.featured) - Number(a.featured) || (Number(b.year)||0) - (Number(a.year)||0) || a.title.localeCompare(b.title));
+          fs.writeFileSync(path.join(output, 'projects.json'), JSON.stringify(projects, null, 2) + '\n');
+          console.log('Built ' + projects.length + ' CMS project(s).');
+          NODE
+
+      - name: Upload website artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
