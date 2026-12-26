@@ -35,12 +35,21 @@ jobs:
       - name: Install YAML parser
         run: npm install --no-audit --no-fund --ignore-scripts --no-save --no-package-lock yaml@2.8.1
 
+      - name: Ensure PDF conversion tools are installed
+        run: |
+          if ! command -v pdftoppm >/dev/null || ! command -v pdfinfo >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
+
       - name: Build website and CMS project list
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           import path from 'node:path';
           import { parse } from 'yaml';
+          import { createHash } from 'node:crypto';
+          import { execFileSync } from 'node:child_process';
 
           const output = '_site';
           fs.mkdirSync(output, { recursive: true });
@@ -60,6 +69,46 @@ jobs:
             }
             return clean;
           };
+          // Convert source PDFs into site-ready PNG images. Keep original PDFs out of the website artifact.
+          const pdfSourceFolder = 'content/plan-pdfs';
+          const pdfCache = new Map();
+          const warnPdf = (value, message) => console.warn('Floor plan PDF ' + JSON.stringify(field(value)) + ': ' + message);
+          function pdfImages(value, mode) {
+            const clean = field(value).replace(/^\/+/, '');
+            if (!clean.startsWith(pdfSourceFolder + '/') || !/\.pdf$/i.test(clean) || clean.split('/').some(p => !p || p === '.' || p === '..' || p.includes('\\'))) {
+              warnPdf(value, 'invalid PDF path');
+              return [];
+            }
+            try {
+              const stat = fs.lstatSync(clean);
+              const actual = fs.realpathSync(clean);
+              const actualFolder = fs.realpathSync(pdfSourceFolder);
+              if (!stat.isFile() || !actual.startsWith(actualFolder + path.sep)) throw Error('not a regular PDF inside the plan library');
+              if (stat.size > 20 * 1024 * 1024) throw Error('PDF exceeds 20 MB');
+              const selection = mode === 'all' ? 'all' : 'first-two';
+              const key = createHash('sha256').update(fs.readFileSync(clean)).update(selection + '-2400px-v1').digest('hex').slice(0,24);
+              if (pdfCache.has(key)) return pdfCache.get(key);
+              const info = execFileSync('pdfinfo', [clean], {encoding:'utf8', timeout:30000, windowsHide:true, env:{...process.env,LC_ALL:'C'}});
+              const match = info.match(/^Pages:\s*(\d+)/m);
+              const pages = match ? Number(match[1]) : 0;
+              if (!Number.isSafeInteger(pages) || pages < 1) throw Error('unable to determine PDF page count');
+              const limit = Math.min(pages, selection === 'all' ? 50 : 2);
+              if (selection === 'all' && pages > limit) warnPdf(value, 'rendering the first 50 pages out of ' + pages);
+              const relative = 'assets/projects/generated-pdf-plans/' + key;
+              const directory = path.join(output, relative);
+              fs.mkdirSync(directory, {recursive:true});
+              execFileSync('pdftoppm', ['-f','1','-l',String(limit),'-scale-to','2400','-png',clean,path.join(directory,'page')], {stdio:'pipe',timeout:240000,windowsHide:true,maxBuffer:4*1024*1024});
+              const files = fs.readdirSync(directory).filter(name => /^page-\d+\.png$/.test(name)).sort((a,b)=>Number(a.match(/\d+/)[0])-Number(b.match(/\d+/)[0]));
+              if(files.length !== limit) throw Error('expected ' + limit + ' converted page(s), received ' + files.length);
+              const images = files.map(name=>relative+'/'+name);
+              pdfCache.set(key,images);
+              console.log('Rendered ' + images.length + ' PDF page(s) for ' + JSON.stringify(clean));
+              return images;
+            } catch(error) {
+              warnPdf(value, String(error.message || error).replace(/[\r\n]+/g,' ').slice(0,500));
+              return [];
+            }
+          }
           if (fs.existsSync(folder)) {
             for (const file of fs.readdirSync(folder, { withFileTypes: true }).sort((a,b) => a.name.localeCompare(b.name))) {
               if (!file.isFile() || !/\.ya?ml$/i.test(file.name)) continue;
@@ -72,7 +121,10 @@ jobs:
               for (const key of ['title','client','location','category','year','area','scope','description']) project[key] = field(data[key]);
               project.cover = imagePath(data.cover);
               project.gallery = (Array.isArray(data.gallery) ? data.gallery : []).map(imagePath).filter(Boolean);
-              project.plans = (Array.isArray(data.plans) ? data.plans : []).map(imagePath).filter(Boolean);
+              const planImages = (Array.isArray(data.plans) ? data.plans : []).map(imagePath).filter(Boolean);
+              const pdfFiles = Array.isArray(data.plan_pdfs) ? data.plan_pdfs.slice(0,5) : (field(data.plan_pdfs) ? [data.plan_pdfs] : []);
+              const convertedPlans = pdfFiles.flatMap(pdf => pdfImages(pdf,data.plan_pdf_mode));
+              project.plans = [...new Set([...planImages,...convertedPlans])];
               project.featured = data.featured === true;
               projects.push(project);
             }
