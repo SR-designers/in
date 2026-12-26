@@ -1,0 +1,80 @@
+
+media:
+  - name: project-images
+    label: Project photographs
+    input: assets/projects
+    output: /assets/projects
+    categories: [image]
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+
+content:
+  - name: projects
+    label: Projects
+    type: collection
+    path: content/projects
+    filename: "{primary}.yml"
+    format: yaml
+    view:
+      fields: [title, client, category, location, year]
+      search: [title, client, location]
+    fields:
+      - name: title
+        label: Project name
+        type: string
+        required: true
+
+      - name: client
+        label: Client name
+        type: string
+
+      - name: location
+        label: Project location
+        type: string
+
+      - name: category
+        label: Project category
+        type: select
+        options:
+          values:
+            - Residential
+            - Commercial
+            - Interior
+            - Hospitality
+            - Industrial
+            - Other
+
+      - name: year
+        label: Completion year
+        type: number
+
+      - name: area
+        label: Built-up area
+        type: string
+
+      - name: scope
+        label: Services provided
+        type: text
+
+      - name: description
+        label: Project description
+        type: rich-text
+
+      - name: cover
+        label: Main project photograph
+        type: image
+        options:
+          media: project-images
+
+      - name: gallery
+        label: Additional photographs
+        type: image
+        options:
+          media: project-images
+          multiple:
+            max: 12
+
+      - name: featured
+        label: Show as featured project
+        type: boolean
+        default: false
