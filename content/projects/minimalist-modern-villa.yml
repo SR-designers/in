@@ -1,13 +1,17 @@
-title: "Minimalist Modern Villa"
-client: "Mr. Prasanth"
-location: "Trivandrum"
+title: Minimalist Modern Villa
+client: Mr. Prasanth
+location: Trivandrum
 category: Residential
-year: 2024
-area: "2,386 sq. ft."
-scope: "Plan Design & 3D Visualization"
-description: "This 2,386 sq. ft. minimalist modern villa features four bedrooms, a double-height living area, a courtyard, landscaped outdoor spaces and an open terrace. The plan design and 3D visualization emphasize simplicity, functionality and an inviting connection between indoor and outdoor spaces."
-cover: "/assets/projects/project-04.webp"
+year: 2026
+area: 2,386 sq. ft.
+scope: Plan Design & 3D Visualization
+description: >-
+  This 2,386 sq. ft. minimalist modern villa features four bedrooms, a
+  double-height living area, a courtyard, landscaped outdoor spaces and an open
+  terrace. The plan design and 3D visualization emphasize simplicity,
+  functionality and an inviting connection between indoor and outdoor spaces.
+cover: /assets/projects/project-04.webp
 gallery:
-  - "/assets/projects/project-04-plan-1.png"
-  - "/assets/projects/project-04-plan-2.png"
+  - /assets/projects/project-04-plan-1.png
+  - /assets/projects/project-04-plan-2.png
 featured: false
