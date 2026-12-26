@@ -190,7 +190,7 @@
 
     <section class="stats-band" aria-label="SR Designers achievements">
       <div class="stat-item"><span class="stat-number">166</span><span class="stat-label">PROJECTS COMPLETED</span></div>
-      <div class="stat-item"><span class="stat-number">10</span><span class="stat-label">FEATURED PROJECTS</span></div>
+      <div class="stat-item"><span class="stat-number" id="portfolioProjectCount">&mdash;</span><span class="stat-label">PORTFOLIO PROJECTS</span></div>
       <div class="stat-item"><span class="stat-number">4</span><span class="stat-label">DESIGN SERVICES</span></div>
     </section>
 
@@ -209,148 +209,8 @@
         <p class="section-intro">Explore selected residential design and visualization work. Our portfolio highlights a selection of projects from 166 completed projects.</p>
       </div>
       <div class="gallery" id="projectGallery">
-        <figure class="project-card">
-          <button class="project-image" type="button" aria-label="View Tropical Family Residence" onclick="openProjectImage('assets/projects/project-01.webp', 'Tropical Family Residence')">
-            <img src="assets/projects/project-01.webp" alt="Tropical Family Residence" loading="lazy">
-            <span class="view-label">VIEW PROJECT <span aria-hidden="true">↗</span></span>
-          </button>
-          <figcaption><strong>Tropical Family Residence</strong><span>Two-storey residence</span></figcaption>
-          <div class="project-info">
-            <span class="project-tag">Residential design</span>
-            <p><strong>Project type:</strong> Two-storey residence</p>
-            <p><strong>Design scope:</strong> Exterior architecture & 3D visualization</p>
-            <p><strong>Client:</strong> Client name to be added</p>
-            <p><strong>Project location:</strong> Location to be added</p>
-          </div>
-        </figure>
-        <figure class="project-card">
-          <button class="project-image" type="button" aria-label="View Contemporary Residence" onclick="openProjectImage('assets/projects/project-02.webp', 'Contemporary Residence')">
-            <img src="assets/projects/project-02.webp" alt="Contemporary Residence" loading="lazy">
-            <span class="view-label">VIEW PROJECT <span aria-hidden="true">↗</span></span>
-          </button>
-          <figcaption><strong>Contemporary Residence</strong><span>Modern façade</span></figcaption>
-          <div class="project-info">
-            <span class="project-tag">Residential design</span>
-            <p><strong>Project type:</strong> Modern façade</p>
-            <p><strong>Design scope:</strong> Exterior design & evening visualization</p>
-            <p><strong>Client:</strong> Client name to be added</p>
-            <p><strong>Project location:</strong> Location to be added</p>
-          </div>
-        </figure>
-        <figure class="project-card">
-          <button class="project-image" type="button" aria-label="View Modern Two-Storey Home" onclick="openProjectImage('assets/projects/project-03.webp', 'Modern Two-Storey Home')">
-            <img src="assets/projects/project-03.webp" alt="Modern Two-Storey Home" loading="lazy">
-            <span class="view-label">VIEW PROJECT <span aria-hidden="true">↗</span></span>
-          </button>
-          <figcaption><strong>Modern Two-Storey Home</strong><span>Two-storey residential building</span></figcaption>
-          <div class="project-info">
-            <span class="project-tag">Residential design</span>
-            <p><strong>Project type:</strong> Two-storey residential building</p>
-            <p><strong>Design scope:</strong> Architectural design & exterior visualization</p>
-            <p><strong>Client:</strong> Client name to be added</p>
-            <p><strong>Project location:</strong> Location to be added</p>
-          </div>
-        </figure>
-        <figure class="project-card">
-          <button class="project-image" type="button" aria-label="View Minimalist Modern Villa" onclick="openProjectImage('assets/projects/project-04.webp', 'Minimalist Modern Villa')">
-            <img src="assets/projects/project-04.webp" alt="Minimalist Modern Villa" loading="lazy">
-            <span class="view-label">VIEW PROJECT <span aria-hidden="true">↗</span></span>
-          </button>
-          <figcaption><strong>Minimalist Modern Villa</strong><span>Contemporary villa</span></figcaption>
-          <div class="project-info">
-            <span class="project-tag">Villa design</span>
-            <p><strong>Project type:</strong> Contemporary villa</p>
-            <p><strong>Design scope:</strong> Minimalist exterior concept & daylight visualization</p>
-            <p><strong>Client:</strong> Client name to be added</p>
-            <p><strong>Project location:</strong> Location to be added</p>
-          </div>
-        </figure>
-        <figure class="project-card">
-          <button class="project-image" type="button" aria-label="View Modern Family Residence" onclick="openProjectImage('assets/projects/project-05.webp', 'Modern Family Residence')">
-            <img src="assets/projects/project-05.webp" alt="Modern Family Residence" loading="lazy">
-            <span class="view-label">VIEW PROJECT <span aria-hidden="true">↗</span></span>
-          </button>
-          <figcaption><strong>Modern Family Residence</strong><span>Family residence</span></figcaption>
-          <div class="project-info">
-            <span class="project-tag">Residential design</span>
-            <p><strong>Project type:</strong> Family residence</p>
-            <p><strong>Design scope:</strong> Residential architecture & exterior visualization</p>
-            <p><strong>Client:</strong> Client name to be added</p>
-            <p><strong>Project location:</strong> Location to be added</p>
-          </div>
-        </figure>
-        <figure class="project-card">
-          <button class="project-image" type="button" aria-label="View Kerala-Style Residence" onclick="openProjectImage('assets/projects/project-06.webp', 'Kerala-Style Residence')">
-            <img src="assets/projects/project-06.webp" alt="Kerala-Style Residence" loading="lazy">
-            <span class="view-label">VIEW PROJECT <span aria-hidden="true">↗</span></span>
-          </button>
-          <figcaption><strong>Kerala-Style Residence</strong><span>Traditional tiled-roof home</span></figcaption>
-          <div class="project-info">
-            <span class="project-tag">Traditional design</span>
-            <p><strong>Project type:</strong> Traditional tiled-roof home</p>
-            <p><strong>Design scope:</strong> Kerala-inspired architecture & exterior visualization</p>
-            <p><strong>Client:</strong> Client name to be added</p>
-            <p><strong>Project location:</strong> Location to be added</p>
-          </div>
-        </figure>
-        <figure class="project-card">
-          <button class="project-image" type="button" aria-label="View Kerala-Style Residence" onclick="openProjectImage('assets/projects/project-07.webp', 'Kerala-Style Residence')">
-            <img src="assets/projects/project-07.webp" alt="Kerala-Style Residence" loading="lazy">
-            <span class="view-label">VIEW PROJECT <span aria-hidden="true">↗</span></span>
-          </button>
-          <figcaption><strong>Kerala-Style Residence</strong><span>Alternative exterior perspective</span></figcaption>
-          <div class="project-info">
-            <span class="project-tag">Traditional design</span>
-            <p><strong>Project type:</strong> Alternative exterior perspective</p>
-            <p><strong>Design scope:</strong> Residential exterior design & visualization</p>
-            <p><strong>Client:</strong> Client name to be added</p>
-            <p><strong>Project location:</strong> Location to be added</p>
-          </div>
-        </figure>
-        <figure class="project-card">
-          <button class="project-image" type="button" aria-label="View Kerala-Style Residence" onclick="openProjectImage('assets/projects/project-08.webp', 'Kerala-Style Residence')">
-            <img src="assets/projects/project-08.webp" alt="Kerala-Style Residence" loading="lazy">
-            <span class="view-label">VIEW PROJECT <span aria-hidden="true">↗</span></span>
-          </button>
-          <figcaption><strong>Kerala-Style Residence</strong><span>Landscape approach</span></figcaption>
-          <div class="project-info">
-            <span class="project-tag">Traditional design</span>
-            <p><strong>Project type:</strong> Landscape approach</p>
-            <p><strong>Design scope:</strong> Exterior presentation & site/landscape visualization</p>
-            <p><strong>Client:</strong> Client name to be added</p>
-            <p><strong>Project location:</strong> Location to be added</p>
-          </div>
-        </figure>
-        <figure class="project-card">
-          <button class="project-image" type="button" aria-label="View Contemporary Single-Storey Residence" onclick="openProjectImage('assets/projects/project-09.webp', 'Contemporary Single-Storey Residence')">
-            <img src="assets/projects/project-09.webp" alt="Contemporary Single-Storey Residence" loading="lazy">
-            <span class="view-label">VIEW PROJECT <span aria-hidden="true">↗</span></span>
-          </button>
-          <figcaption><strong>Contemporary Single-Storey Residence</strong><span>Single-storey home</span></figcaption>
-          <div class="project-info">
-            <span class="project-tag">Residential design</span>
-            <p><strong>Project type:</strong> Single-storey home</p>
-            <p><strong>Design scope:</strong> Modern residential architecture & exterior visualization</p>
-            <p><strong>Client:</strong> Client name to be added</p>
-            <p><strong>Project location:</strong> Location to be added</p>
-          </div>
-        </figure>
-        <figure class="project-card">
-          <button class="project-image" type="button" aria-label="View Traditional Tropical Family Residence" onclick="openProjectImage('assets/projects/project-10.webp', 'Traditional Tropical Family Residence')">
-            <img src="assets/projects/project-10.webp" alt="Traditional Tropical Family Residence" loading="lazy">
-            <span class="view-label">VIEW PROJECT <span aria-hidden="true">↗</span></span>
-          </button>
-          <figcaption><strong>Traditional Tropical Family Residence</strong><span>Kerala-inspired tiled-roof home</span></figcaption>
-          <div class="project-info">
-            <span class="project-tag">Traditional design</span>
-            <p><strong>Project type:</strong> Kerala-inspired tiled-roof home</p>
-            <p><strong>Design scope:</strong> Tropical residential architecture & exterior visualization</p>
-            <p><strong>Client:</strong> Client name to be added</p>
-            <p><strong>Project location:</strong> Location to be added</p>
-          </div>
-        </figure>
       </div>
-      <p class="note">Project images supplied by SR Designers. Select any image to view it larger.</p>
+      <p class="note">Project images supplied by SR Designers. Select any project to view its details and gallery.</p>
     </section>
 
     <section class="contact" id="contact">
@@ -365,65 +225,6 @@
 
   <footer>© 2026 <strong>SR DESIGNERS</strong> · CHETTIKULANGARA<br>ARCHITECTURE • CREATIVITY • EXCELLENCE</footer>
 
-  <!-- Project image viewer -->
-  <div class="lightbox" id="projectLightbox" role="dialog" aria-modal="true" aria-label="Project image viewer" aria-hidden="true">
-    <button class="lightbox-close" type="button" aria-label="Close image viewer" onclick="closeProjectImage()">&times;</button>
-    <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous project image" onclick="changeProjectImage(-1)">&#10094;</button>
-    <img id="lightboxImage" src="" alt="">
-    <button class="lightbox-nav lightbox-next" type="button" aria-label="Next project image" onclick="changeProjectImage(1)">&#10095;</button>
-    <div class="lightbox-title" id="lightboxTitle"></div>
-  </div>
-  <script>
-    const projectImages = [
-      { src: 'assets/projects/project-01.webp', title: "Project 01" },
-      { src: 'assets/projects/project-02.webp', title: "Project 02" },
-      { src: 'assets/projects/project-03.webp', title: "Project 03" },
-      { src: 'assets/projects/project-04.webp', title: "Project 04" },
-      { src: 'assets/projects/project-05.webp', title: "Project 05" },
-      { src: 'assets/projects/project-06.webp', title: "Project 06" },
-      { src: 'assets/projects/project-07.webp', title: "Project 07" },
-      { src: 'assets/projects/project-08.webp', title: "Project 08" },
-      { src: 'assets/projects/project-09.webp', title: "Project 09" },
-      { src: 'assets/projects/project-10.webp', title: "Project 10" }
-    ];
-    let currentProjectIndex = 0;
-    const projectLightbox = document.getElementById('projectLightbox');
-    const lightboxImage = document.getElementById('lightboxImage');
-    const lightboxTitle = document.getElementById('lightboxTitle');
-
-    function showProjectImage(index) {
-      currentProjectIndex = (index + projectImages.length) % projectImages.length;
-      const project = projectImages[currentProjectIndex];
-      lightboxImage.src = project.src;
-      lightboxImage.alt = project.title;
-      lightboxTitle.textContent = project.title;
-      projectLightbox.classList.add('open');
-      projectLightbox.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }
-    function openProjectImage(src, title) {
-      const found = projectImages.findIndex(project => project.src === src);
-      showProjectImage(found >= 0 ? found : 0);
-    }
-    function closeProjectImage() {
-      projectLightbox.classList.remove('open');
-      projectLightbox.setAttribute('aria-hidden', 'true');
-      lightboxImage.src = '';
-      document.body.style.overflow = '';
-    }
-    function changeProjectImage(direction) {
-      showProjectImage(currentProjectIndex + direction);
-    }
-    projectLightbox.addEventListener('click', event => {
-      if (event.target === projectLightbox) closeProjectImage();
-    });
-    document.addEventListener('keydown', event => {
-      if (!projectLightbox.classList.contains('open')) return;
-      if (event.key === 'Escape') closeProjectImage();
-      if (event.key === 'ArrowRight') changeProjectImage(1);
-      if (event.key === 'ArrowLeft') changeProjectImage(-1);
-    });
-  </script>
 
   <dialog class="cms-project-dialog" id="cmsProjectDialog" aria-labelledby="cmsProjectTitle">
     <div class="cms-dialog-layout">
@@ -570,7 +371,9 @@
           const fragment = document.createDocumentFragment();
           for (const project of projects) if (project && field(project.title)) fragment.append(makeCard(project));
           grid.prepend(fragment);
-        } catch(error) { console.warn('CMS projects could not be loaded; original portfolio remains available.',error); }
+          byId('portfolioProjectCount').textContent = String(grid.children.length);
+          if (!grid.children.length) grid.append(node('p', 'note', 'No projects are available yet.'));
+        } catch(error) { console.warn('CMS projects could not be loaded.',error); grid.append(node('p','note','Projects are temporarily unavailable. Please refresh the page.')); }
       }
       loadProjects();
     })();
