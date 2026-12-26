@@ -99,17 +99,6 @@ content:
           unique: true
           maxsize: 20MB
 
-      - name: plan_pdf_mode
-        label: PDF pages to show
-        type: select
-        default: first-two
-        options:
-          values:
-            - value: first-two
-              label: First two pages
-            - value: all
-              label: All pages (up to 50 per PDF)
-
       - name: featured
         label: Featured project
         type: boolean
