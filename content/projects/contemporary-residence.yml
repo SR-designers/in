@@ -1,13 +1,17 @@
-title: "Contemporary Residence"
-client: "Mr. Sabir"
-location: "Trivandrum"
+title: Contemporary Residence
+client: Mr. Sabir
+location: Trivandrum
 category: Residential
 year: 2026
-area: "1,688 sq. ft."
-scope: "Designing & 3D Visualization"
-description: "This 1,688 sq. ft. contemporary two-storey residence features three bedrooms, living and dining areas, a kitchen, an open balcony and a spacious terrace. The architectural design balances a modern appearance with an efficient layout and comfortable everyday living."
-cover: "/assets/projects/project-02.webp"
-gallery:
-  - "/assets/projects/project-02-plan-1.png"
-  - "/assets/projects/project-02-plan-2.png"
+area: 1,688 sq. ft.
+scope: Designing & 3D Visualization
+description: >-
+  This 1,688 sq. ft. contemporary two-storey residence features three bedrooms,
+  living and dining areas, a kitchen, an open balcony and a spacious terrace.
+  The architectural design balances a modern appearance with an efficient layout
+  and comfortable everyday living.
+cover: /assets/projects/FINAL VIEW-1.png
+plan_pdfs:
+  - /content/plan-pdfs/SRd-RB-H0163-AR-001_REV-1.pdf
+plan_pdf_pages: 1-7
 featured: false
