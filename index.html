@@ -188,12 +188,6 @@
       <p><strong>Inspired Design for Future.</strong></p>
     </section>
 
-    <section class="stats-band" aria-label="SR Designers achievements">
-      <div class="stat-item"><span class="stat-number">166</span><span class="stat-label">PROJECTS COMPLETED</span></div>
-      <div class="stat-item"><span class="stat-number" id="portfolioProjectCount">&mdash;</span><span class="stat-label">PORTFOLIO PROJECTS</span></div>
-      <div class="stat-item"><span class="stat-number">4</span><span class="stat-label">DESIGN SERVICES</span></div>
-    </section>
-
     <section id="services">
       <div class="heading"><small>WHAT WE DO</small><h2>OUR SERVICES</h2></div>
       <div class="services">
@@ -371,7 +365,6 @@
           const fragment = document.createDocumentFragment();
           for (const project of projects) if (project && field(project.title)) fragment.append(makeCard(project));
           grid.prepend(fragment);
-          byId('portfolioProjectCount').textContent = String(grid.children.length);
           if (!grid.children.length) grid.append(node('p', 'note', 'No projects are available yet.'));
         } catch(error) { console.warn('CMS projects could not be loaded.',error); grid.append(node('p','note','Projects are temporarily unavailable. Please refresh the page.')); }
       }
