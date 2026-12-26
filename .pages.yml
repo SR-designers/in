@@ -99,6 +99,13 @@ content:
           unique: true
           maxsize: 20MB
 
+      - name: plan_pdf_pages
+        label: PDF pages to display
+        description: 'Enter page numbers such as 1, 3, 5 or ranges such as 2-4. Leave blank for all pages (up to 50 per PDF). This selection applies to each PDF in this project.'
+        type: string
+        options:
+          maxlength: 250
+
       - name: featured
         label: Featured project
         type: boolean
