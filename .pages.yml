@@ -1,4 +1,3 @@
-
 media:
   - name: project-images
     label: Project photographs
@@ -72,6 +71,15 @@ content:
           media: project-images
           multiple:
             max: 12
+
+      - name: plans
+        label: Floor Plan Gallery
+        type: image
+        options:
+          media: project-images
+          multiple:
+            max: 12
+          unique: true
 
       - name: featured
         label: Featured project
