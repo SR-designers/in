@@ -72,6 +72,7 @@ jobs:
               for (const key of ['title','client','location','category','year','area','scope','description']) project[key] = field(data[key]);
               project.cover = imagePath(data.cover);
               project.gallery = (Array.isArray(data.gallery) ? data.gallery : []).map(imagePath).filter(Boolean);
+              project.plans = (Array.isArray(data.plans) ? data.plans : []).map(imagePath).filter(Boolean);
               project.featured = data.featured === true;
               projects.push(project);
             }
