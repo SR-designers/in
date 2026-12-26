@@ -10,4 +10,7 @@ description: >-
   four bedrooms, blending traditional tiled-roof architecture with a clean,
   contemporary exterior.
 cover: /assets/projects/Mr. SARATH KUMAR & RESHMI SARATH.png
+plan_pdfs:
+  - /content/plan-pdfs/SRd-RB-H052-AR-006_REV-A.pdf
+plan_pdf_pages: 1-4
 featured: false
