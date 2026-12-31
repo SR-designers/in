@@ -155,6 +155,32 @@
       .cms-image-stage { min-height:130px; }
     }
 
+
+    /* Image-first full-screen project gallery. */
+    .cms-view-toolbar { display:flex; align-items:center; gap:12px; padding:10px 16px; background:#242424; color:#fff; }
+    .cms-view-title { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:15px; font-weight:700; }
+    .cms-view-toggle { flex:none; border:1px solid #777; border-radius:5px; padding:8px 12px; background:#353535; color:#fff; font:600 13px Arial,sans-serif; cursor:pointer; }
+    .cms-view-toolbar .cms-dialog-close { flex:none; margin:0; width:38px; height:38px; background:#383838; color:#fff; }
+    .cms-project-dialog.cms-full-view { position:fixed; inset:0; width:100%; max-width:none; height:100%; height:100dvh; max-height:none; margin:0; border-radius:0; overflow:hidden; background:#171717; }
+    .cms-full-view[open] { display:flex; flex-direction:column; }
+    .cms-full-view .cms-view-toolbar { flex:none; }
+    .cms-full-view .cms-dialog-layout { display:flex; flex:1; min-height:0; height:auto; }
+    .cms-full-view .cms-photo-area { width:100%; min-height:0; flex:1; padding:8px 12px; background:#171717; gap:6px; justify-content:flex-start; }
+    .cms-full-view .cms-details { display:none; }
+    .cms-full-view .cms-gallery-tabs, .cms-full-view .cms-photo-count, .cms-full-view .cms-thumb-list { flex:none; }
+    .cms-full-view .cms-image-stage { flex:1; min-height:0; min-width:0; display:flex; justify-content:center; align-items:center; overflow:hidden; }
+    .cms-full-view .cms-image-stage img { width:100%; height:100%; max-width:100%; max-height:100%; object-fit:contain; }
+    .cms-full-view .cms-thumb-list { justify-content:safe center; }
+    .cms-full-view .cms-thumb-list img { height:44px; }
+    .cms-project-dialog:not(.cms-full-view) .cms-image-stage img { cursor:zoom-in; }
+    .cms-view-toolbar button:focus-visible, .cms-image-stage img:focus-visible { outline:2px solid var(--orange); outline-offset:2px; }
+    @media(max-width:760px) {
+      .cms-view-toolbar { padding:8px; gap:7px; }
+      .cms-view-title { font-size:13px; }
+      .cms-view-toggle { font-size:12px; padding:8px; }
+      .cms-full-view .cms-photo-area { padding:6px; }
+      .cms-full-view .cms-thumb-list img { height:38px; }
+    }
   </style>
 </head>
 <body>
@@ -223,7 +249,12 @@
   <footer>© 2026 <strong>SR DESIGNERS</strong> · CHETTIKULANGARA<br>ARCHITECTURE • CREATIVITY • EXCELLENCE</footer>
 
 
-  <dialog class="cms-project-dialog" id="cmsProjectDialog" aria-labelledby="cmsProjectTitle">
+  <dialog class="cms-project-dialog" id="cmsProjectDialog" aria-labelledby="cmsViewTitle">
+    <div class="cms-view-toolbar">
+      <span class="cms-view-title" id="cmsViewTitle"></span>
+      <button type="button" class="cms-view-toggle" id="cmsViewToggle" aria-expanded="false" aria-controls="cmsDetails">Project details</button>
+      <button type="button" class="cms-dialog-close" id="cmsClose" aria-label="Close project">&times;</button>
+    </div>
     <div class="cms-dialog-layout">
       <div class="cms-photo-area" id="cmsPhotoArea">
         <div class="cms-gallery-tabs" aria-label="Gallery type">
@@ -239,8 +270,7 @@
         <p class="cms-photo-count" id="cmsPhotoCount" aria-live="polite"></p>
         <div class="cms-thumb-list" id="cmsThumbs" aria-label="Project photographs"></div>
       </div>
-      <div class="cms-details">
-        <button type="button" class="cms-dialog-close" id="cmsClose" aria-label="Close project">&times;</button>
+      <div class="cms-details" id="cmsDetails">
         <span class="project-tag" id="cmsCategory"></span>
         <h2 id="cmsProjectTitle"></h2>
         <dl id="cmsProjectDetails"></dl>
@@ -256,6 +286,29 @@
       const dialog = byId('cmsProjectDialog');
       const photo = byId('cmsPhoto');
       const thumbs = byId('cmsThumbs');
+      const viewToggle = byId('cmsViewToggle');
+      function setFullView(full) {
+        dialog.classList.toggle('cms-full-view', full);
+        viewToggle.textContent = full ? 'Project details' : 'Full screen';
+        viewToggle.setAttribute('aria-expanded', String(!full));
+        photo.tabIndex = full ? -1 : 0;
+        if (full) photo.removeAttribute('title');
+        else photo.title = 'View full screen';
+      }
+      viewToggle.addEventListener('click', () => setFullView(!dialog.classList.contains('cms-full-view')));
+      function expandPhoto() {
+        if (!dialog.classList.contains('cms-full-view') && !photo.hidden) {
+          setFullView(true);
+          viewToggle.focus();
+        }
+      }
+      photo.addEventListener('click', expandPhoto);
+      photo.addEventListener('keydown', event => {
+        if (!dialog.classList.contains('cms-full-view') && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          expandPhoto();
+        }
+      });
       const prev = byId('cmsPrev');
       const next = byId('cmsNext');
       const noPhoto = byId('cmsNoPhoto');
@@ -310,6 +363,8 @@
         groups = getGalleryGroups(project);
         returnFocus = trigger;
         byId('cmsProjectTitle').textContent = field(project.title);
+        byId('cmsViewTitle').textContent = field(project.title);
+        setFullView(true);
         const category = byId('cmsCategory');
         category.textContent = field(project.category);
         category.hidden = !category.textContent;
