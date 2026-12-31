@@ -9,7 +9,9 @@ description: >-
   This project is a 1,610 sq. ft. single-floor residential villa designed with
   four bedrooms, blending traditional tiled-roof architecture with a clean,
   contemporary exterior.
-cover: /assets/projects/Mr. SARATH KUMAR & RESHMI SARATH.png
+cover: /assets/projects/011.png
+gallery:
+  - /assets/projects/0222.png
 plan_pdfs:
   - /content/plan-pdfs/SRd-RB-H052-AR-006_REV-A.pdf
 plan_pdf_pages: 1-4
