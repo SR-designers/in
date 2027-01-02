@@ -181,6 +181,57 @@
       .cms-full-view .cms-photo-area { padding:6px; }
       .cms-full-view .cms-thumb-list img { height:38px; }
     }
+    .cms-original-link { color:#fff; font-size:12px; text-decoration:underline; margin-left:10px; }
+    .cms-image-stage .cms-no-photo { position:absolute; inset:0; min-height:0; pointer-events:none; }
+    .cms-image-stage { background:#171717; }
+    [hidden]{display:none!important}
+    .hero h1{text-transform:uppercase;white-space:pre-line}
+    .featured{background:#fff}
+    .featured .gallery{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+    .featured .gallery:has(> :only-child){grid-template-columns:minmax(240px,460px);justify-content:center}
+    .features-toolbar{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:12px;margin:0 0 16px}
+    .features-toolbar label,.enquiry label{display:grid;gap:5px;font-weight:600;font-size:13px}
+    .features-toolbar input,.features-toolbar select,.enquiry input,.enquiry select,.enquiry textarea{width:100%;border:1px solid #d0d0d0;background:#fff;color:#292929;border-radius:5px;padding:11px;font:inherit;min-width:0}
+    .features-toolbar input:focus,.features-toolbar select:focus,.enquiry input:focus,.enquiry select:focus,.enquiry textarea:focus{outline:2px solid var(--orange)}
+    .gallery-results{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;font-size:13px;color:#666}
+    .small-action{background:transparent;border:1px solid #bbb;border-radius:4px;padding:7px 11px;color:inherit;cursor:pointer;font:600 12px Arial,sans-serif}
+    .project-share{display:block;margin:0 17px 17px;text-align:left;width:max-content;text-decoration:none;color:#72502e}
+    .cms-share{background:#353535;border:1px solid #777;border-radius:5px;color:#fff;font:600 13px Arial,sans-serif;padding:8px 12px;cursor:pointer}
+    .process-grid,.review-grid,.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+    .process-card,.review-card{padding:25px;border:1px solid #e6e6e6;border-radius:8px;background:#fff}
+    .process-card .num{color:var(--orange);font-weight:800;font-size:26px;display:block}
+    .process-card h3,.review-card h3{color:#292929;margin:5px 0 9px}
+    .process-card p,.review-card p{font-size:14px;white-space:pre-line}
+    #design-process,#testimonials{background:#f6f6f6}
+    .review-card img{width:58px;height:58px;border-radius:50%;object-fit:cover;margin-bottom:10px}
+    .review-stars{color:#c66a00;letter-spacing:2px;margin-bottom:8px;font-size:18px}
+    .review-project{font-size:12px;color:#777;display:block;margin-bottom:12px}
+    .compare-card{background:#fff;border:1px solid #e4e4e4;border-radius:8px;overflow:hidden;padding:12px}
+    .compare-card h3{color:#292929;font-size:17px;margin:5px 0 12px}
+    .compare-stage{position:relative;aspect-ratio:4/3;background:#222;overflow:hidden;border-radius:4px;--split:50%}
+    .compare-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+    .compare-stage .before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+    .compare-line{position:absolute;top:0;bottom:0;left:var(--split);width:2px;transform:translateX(-1px);background:#fff;pointer-events:none}
+    .compare-labels{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#555;margin:10px 0}
+    .compare-card input{width:100%;accent-color:var(--orange);cursor:ew-resize}
+    .enquiry{background:#fff;color:#292929;text-align:left;max-width:760px;margin:32px auto 0;border-radius:10px;padding:27px}
+    .enquiry h3{margin-bottom:16px}
+    .enquiry-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .enquiry .wide{grid-column:1/-1}
+    .enquiry .btn{border:0;cursor:pointer;width:100%;background:#147c41}
+    .enquiry .form-note{font-size:12px;color:#666;margin:10px 0 0}
+    .social-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+    .social-links a{border:1px solid #777;color:#fff;border-radius:4px;padding:8px 13px;text-decoration:none;font-size:13px}
+    .floating-wa{position:fixed;bottom:20px;right:20px;z-index:20;display:flex;align-items:center;gap:7px;background:#147c41;color:#fff;border-radius:28px;padding:12px 17px;text-decoration:none;font-size:14px;font-weight:700;box-shadow:0 3px 15px #0004}
+    .analytics-consent{position:fixed;bottom:78px;left:14px;right:14px;max-width:440px;z-index:25;background:white;color:#292929;box-shadow:0 6px 30px #0004;border:1px solid #ddd;border-radius:8px;padding:16px;font-size:13px}
+    .analytics-consent .actions{display:flex;gap:10px;margin-top:10px}
+    .analytics-consent button{padding:8px 12px;cursor:pointer;border:1px solid #bbb;border-radius:4px;background:#fff;color:#292929}
+    .analytics-consent button:first-child{background:#292929;color:#fff}
+    .analytics-settings{color:#ddd;border:0;background:none;text-decoration:underline;cursor:pointer;font:inherit;margin-top:8px}
+    .share-status{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);padding:10px 16px;color:white;background:#292929;border-radius:4px;z-index:40}
+    @media(max-width:760px){.features-toolbar{grid-template-columns:1fr 1fr}.features-toolbar label:first-child{grid-column:1/-1}.enquiry-grid{grid-template-columns:1fr}.enquiry{padding:17px}.floating-wa{right:12px;bottom:12px}.cms-share{font-size:11px;padding:8px}.compare-grid{grid-template-columns:1fr}}
+    .contact-numbers { display:flex; flex-direction:column; align-items:center; gap:2px; margin:12px 0; color:#eee; }
+    .contact-numbers a { display:block; text-decoration:none; color:inherit; white-space:nowrap; }
   </style>
 </head>
 <body>
@@ -196,7 +247,11 @@
       <a href="#home">HOME</a>
       <a href="#about">ABOUT</a>
       <a href="#services">SERVICES</a>
+      <a href="#featured" id="featuredNav" hidden>FEATURED</a>
+      <a href="#design-process" id="processNav" hidden>PROCESS</a>
       <a href="#projects">PROJECTS</a>
+      <a href="#comparisons" id="compareNav" hidden>BEFORE &amp; AFTER</a>
+      <a href="#testimonials" id="reviewsNav" hidden>REVIEWS</a>
       <a href="#contact">CONTACT</a>
     </nav>
   </header>
@@ -205,21 +260,21 @@
     <section class="hero" id="home">
       <div class="hero-content">
         <div class="eyebrow">ARCHITECTURE • DESIGN • VISUALIZATION</div>
-        <h1>DESIGNING<br>YOUR DREAMS.</h1>
-        <p>Creative architectural planning, modern 3D elevation design and beautiful interior visualization. We turn your ideas into inspiring, functional spaces.</p>
+        <h1 id="heroHeading">DESIGNING<br>YOUR DREAMS.</h1>
+        <p id="heroText">Creative architectural planning, modern 3D elevation design and beautiful interior visualization. We turn your ideas into inspiring, functional spaces.</p>
         <a class="btn" href="#contact">START YOUR PROJECT</a>
       </div>
     </section>
 
     <section class="about" id="about">
       <div class="heading"><small>WHO WE ARE</small><h2>ABOUT SR DESIGNERS</h2></div>
-      <p>SR Designers is an architectural design studio based in Chettikulangara, Mavelikara, Kerala. We focus on creative design, thoughtful planning and detailed visualization to help clients bring their dream spaces to life.</p>
-      <p><strong>Inspired Design for Future.</strong></p>
+      <p id="aboutText">SR Designers is an architectural design studio based in Chettikulangara, Mavelikara, Kerala. We focus on creative design, thoughtful planning and detailed visualization to help clients bring their dream spaces to life.</p>
+      <p><strong id="aboutSlogan">Inspired Design for Future.</strong></p>
     </section>
 
     <section id="services">
       <div class="heading"><small>WHAT WE DO</small><h2>OUR SERVICES</h2></div>
-      <div class="services">
+      <div class="services" id="serviceGrid">
         <article class="service"><div class="num">01</div><h3>2D Architectural Plans</h3><p>Professional floor plans and architectural drawings for residential and building projects.</p></article>
         <article class="service"><div class="num">02</div><h3>3D Exterior Design</h3><p>Modern and attractive 3D home elevation concepts to help you visualize your future home.</p></article>
         <article class="service"><div class="num">03</div><h3>Interior Design</h3><p>Thoughtful interior concepts designed around comfort, function and your preferred style.</p></article>
@@ -227,31 +282,79 @@
       </div>
     </section>
 
+    <section class="featured" id="featured" hidden>
+      <div class="heading"><small>SELECTED HIGHLIGHTS</small><h2>Featured Projects</h2></div>
+      <div class="gallery" id="featuredGallery"></div>
+    </section>
+    <section id="design-process" hidden>
+      <div class="heading"><small>FROM IDEA TO REALITY</small><h2>Our Design Process</h2></div>
+      <div class="process-grid" id="processGrid"></div>
+    </section>
     <section class="projects" id="projects">
       <div class="heading"><small>SELECTED WORKS</small><h2>OUR PROJECTS</h2>
-        <p class="section-intro">Explore selected residential design and visualization work. Our portfolio highlights a selection of projects from 166 completed projects.</p>
+        <p class="section-intro" id="projectIntro">Explore selected residential design and visualization work. Our portfolio highlights a selection of projects from 166 completed projects.</p>
       </div>
+      <div class="features-toolbar" id="projectFilters" hidden>
+        <label>Search projects<input type="search" id="projectSearch" placeholder="Name, client, location, area..."></label>
+        <label>Category<select id="categoryFilter"><option value="">All categories</option></select></label>
+        <label>Year<select id="yearFilter"><option value="">All years</option></select></label>
+        <label>Project type<select id="typeFilter"><option value="">All types</option></select></label>
+        <label>Location<select id="locationFilter"><option value="">All locations</option></select></label>
+        <label>Built-up area<select id="areaFilter"><option value="">All sizes</option><option value="small">Under 1,500 sq. ft.</option><option value="medium">1,500–2,499 sq. ft.</option><option value="large">2,500 sq. ft. and above</option></select></label>
+        <label>Status<select id="statusFilter"><option value="">All statuses</option></select></label>
+      </div>
+      <div class="gallery-results" id="galleryResults" hidden><span id="resultCount" aria-live="polite"></span><button class="small-action" type="button" id="clearFilters">Clear filters</button></div>
       <div class="gallery" id="projectGallery">
       </div>
       <p class="note">Project images supplied by SR Designers. Select any project to view its details and gallery.</p>
     </section>
 
+    <section id="comparisons" hidden>
+      <div class="heading"><small>VISUALIZATION</small><h2>Before & After</h2><p class="section-intro">Move the slider to compare the two views.</p></div>
+      <div class="compare-grid" id="compareGrid"></div>
+    </section>
+    <section id="testimonials" hidden>
+      <div class="heading"><small>CLIENT EXPERIENCES</small><h2>Client Testimonials</h2></div>
+      <div class="review-grid" id="reviewGrid"></div>
+    </section>
     <section class="contact" id="contact">
       <div class="heading"><small>GET IN TOUCH</small><h2>LET'S DESIGN YOUR DREAM</h2></div>
-      <p><strong>SR DESIGNERS</strong></p>
-      <p>Saritha Nivas, Kaitha South,<br>Chettikulangara, Mavelikara,<br>Alappuzha, Kerala – 690106, India</p>
-      <p>Phone: +91 90616 65665</p>
-      <a class="btn" href="https://wa.me/919061665665" target="_blank" rel="noopener">WHATSAPP US</a>
-      <a class="btn" href="tel:+919061665665">CALL NOW</a>
+      <p><strong id="contactName">SR DESIGNERS</strong></p>
+      <p id="officeAddress">Saritha Nivas, Kaitha South,<br>Chettikulangara, Mavelikara,<br>Alappuzha, Kerala – 690106, India</p>
+      <div class="contact-numbers" aria-label="Contact phone numbers"><a id="officePhone" href="tel:+919061665665">+91 9061 665 665</a><span id="secondaryPhoneWrap"><a id="officePhoneSecondary" href="tel:+918089665665">+91 8089 665 665</a></span></div>
+      <a class="btn" id="whatsappLink" href="https://wa.me/919061665665" target="_blank" rel="noopener">WHATSAPP US</a>
+      <a class="btn" id="callLink" href="tel:+919061665665">CALL PRIMARY</a>
+      <a class="btn" id="callLinkSecondary" href="tel:+918089665665">CALL SECONDARY</a>
+      <div class="social-links" id="socialLinks"></div>
+      <form class="enquiry" id="enquiryForm">
+        <h3>Tell us about your project</h3>
+        <div class="enquiry-grid">
+          <label>Full name<input name="name" required autocomplete="name" maxlength="100"></label>
+          <label>Phone / WhatsApp<input name="phone" type="tel" required autocomplete="tel" maxlength="35"></label>
+          <label>Project location<input name="location" required maxlength="150"></label>
+          <label>Required service<select name="service" required id="enquiryService"><option value="">Choose service</option><option>Architectural Planning</option><option>3D Exterior Design</option><option>Interior Design</option><option>3D Visualization</option><option>Other</option></select></label>
+          <label class="wide">Project requirements<textarea name="requirements" required maxlength="1500" rows="4" placeholder="Tell us about your project"></textarea></label>
+        </div>
+        <button class="btn" type="submit">Continue to WhatsApp</button>
+        <p class="form-note">Opens WhatsApp with your message, ready for you to review and send. No form data is stored on this website.</p>
+      </form>
+
     </section>
   </main>
 
-  <footer>© 2026 <strong>SR DESIGNERS</strong> · CHETTIKULANGARA<br>ARCHITECTURE • CREATIVITY • EXCELLENCE</footer>
+  <footer>© 2026 <strong>SR DESIGNERS</strong> · CHETTIKULANGARA<br>ARCHITECTURE • CREATIVITY • EXCELLENCE<br><button class="analytics-settings" id="analyticsSettings" type="button" hidden>Analytics preferences</button></footer>
 
 
+  <a class="floating-wa" id="floatingWA" href="https://wa.me/919061665665" target="_blank" rel="noopener" aria-label="Contact SR Designers on WhatsApp">WhatsApp</a>
+  <aside class="analytics-consent" id="analyticsConsent" hidden aria-label="Analytics preferences">
+    <p>Allow optional Google Analytics to help us understand website usage?</p>
+    <div class="actions"><button id="analyticsAccept" type="button">Allow analytics</button><button id="analyticsDecline" type="button">No thanks</button></div>
+  </aside>
+  <div class="share-status" id="shareStatus" role="status" hidden></div>
   <dialog class="cms-project-dialog" id="cmsProjectDialog" aria-labelledby="cmsViewTitle">
     <div class="cms-view-toolbar">
       <span class="cms-view-title" id="cmsViewTitle"></span>
+      <button type="button" class="cms-share" id="cmsShare" hidden>Share</button>
       <button type="button" class="cms-view-toggle" id="cmsViewToggle" aria-expanded="false" aria-controls="cmsDetails">Project details</button>
       <button type="button" class="cms-dialog-close" id="cmsClose" aria-label="Close project">&times;</button>
     </div>
@@ -267,7 +370,7 @@
           <button class="cms-next" id="cmsNext" type="button" aria-label="Next photograph">&#10095;</button>
           <div class="cms-no-photo" id="cmsNoPhoto" hidden>Photograph unavailable</div>
         </div>
-        <p class="cms-photo-count" id="cmsPhotoCount" aria-live="polite"></p>
+        <p class="cms-photo-count"><span id="cmsPhotoCount" aria-live="polite"></span><a id="cmsOriginal" class="cms-original-link" target="_blank" rel="noopener" hidden>Original image ↗</a></p>
         <div class="cms-thumb-list" id="cmsThumbs" aria-label="Project photographs"></div>
       </div>
       <div class="cms-details" id="cmsDetails">
@@ -313,6 +416,31 @@
       const next = byId('cmsNext');
       const noPhoto = byId('cmsNoPhoto');
       const count = byId('cmsPhotoCount');
+      const originalLink = byId('cmsOriginal');
+      photo.decoding = 'async';
+      photo.fetchPriority = 'high';
+      let requestedOriginal = '';
+      let activeType = 'photos';
+      const imageVariants = new WeakMap();
+      function variant(project, original, kind) {
+        if (!imageVariants.has(project)) {
+          const map = new Map();
+          for (const [source, files] of Object.entries(project.image_variants || {})) {
+            const url = assetUrl(source);
+            if (url && files && typeof files === 'object') map.set(url,files);
+          }
+          imageVariants.set(project,map);
+        }
+        return assetUrl(imageVariants.get(project).get(original)?.[kind]) || original;
+      }
+      function setPreview(img, project, original, kind, onFailure) {
+        img.loading = 'lazy'; img.decoding = 'async'; img.fetchPriority = 'low';
+        img.onerror = () => {
+          if (img.src !== original) { img.src = original; }
+          else { img.onerror = null; if (onFailure) onFailure(); }
+        };
+        img.src = variant(project,original,kind);
+      }
       const photosTab = byId('cmsPhotosTab');
       const plansTab = byId('cmsPlansTab');
       let groups = {photos:[], plans:[]};
@@ -346,24 +474,36 @@
         if (text !== undefined) e.textContent = text;
         return e;
       }
-      const details = [ ['Client','client'], ['Project location','location'], ['Completion year','year'], ['Built-up area','area'], ['Services provided','scope'] ];
+      const details = [ ['Client','client'], ['Project location','location'], ['Completion year','year'], ['Built-up area','area'], ['Services provided','scope'], ['Status','status'], ['Plot area','plot_area'], ['Floors','floors'], ['Bedrooms','bedrooms'], ['Architectural style','style'], ['Project type','project_type'] ];
       function displayImage(index) {
         if (!images.length) return;
         activeIndex = (index + images.length) % images.length;
-        photo.hidden = false;
-        noPhoto.hidden = true;
-        photo.src = images[activeIndex];
+        requestedOriginal = images[activeIndex];
+        const display = activeType === 'plans' ? requestedOriginal : variant(current,requestedOriginal,'display');
+        originalLink.hidden = display === requestedOriginal;
+        originalLink.href = requestedOriginal;
+        photo.hidden = true;
+        noPhoto.textContent = 'Loading image…';
+        noPhoto.hidden = false;
+        photo.src = display;
+        if (photo.complete && photo.naturalWidth > 0) { photo.hidden = false; noPhoto.hidden = true; }
         photo.alt = field(current.title) + ' – gallery image ' + (activeIndex + 1);
         count.textContent = (activeIndex + 1) + ' / ' + images.length;
         [...thumbs.children].forEach((btn,i) => btn.setAttribute('aria-current', i === activeIndex ? 'true' : 'false'));
       }
-      photo.addEventListener('error', () => { photo.hidden = true; noPhoto.hidden = false; });
+      photo.addEventListener('load', () => { if (!requestedOriginal) return; photo.hidden = false; noPhoto.hidden = true; });
+      photo.addEventListener('error', () => {
+        if (!requestedOriginal) return;
+        if (photo.src !== requestedOriginal) { photo.src = requestedOriginal; return; }
+        photo.hidden = true; noPhoto.textContent = 'Image unavailable'; noPhoto.hidden = false;
+      });
       function open(project, trigger) {
         current = project;
         groups = getGalleryGroups(project);
         returnFocus = trigger;
         byId('cmsProjectTitle').textContent = field(project.title);
         byId('cmsViewTitle').textContent = field(project.title);
+        const share=byId('cmsShare');share.hidden=!projectLink(project);share.onclick=()=>shareProject(project);
         setFullView(true);
         const category = byId('cmsCategory');
         category.textContent = field(project.category);
@@ -388,6 +528,7 @@
       }
       function selectGallery(type) {
         if (!groups[type]) return;
+        activeType = type;
         images = groups[type];
         activeIndex = 0;
         photosTab.setAttribute('aria-pressed', type === 'photos' ? 'true' : 'false');
@@ -399,13 +540,13 @@
           const button = node('button');
           button.type = 'button';
           button.setAttribute('aria-label','Show photograph '+(i+1));
-          const img = node('img'); img.src = src; img.alt = ''; img.loading = 'lazy';
+          const img = node('img'); img.alt = ''; setPreview(img,current,src,'thumb');
           button.append(img);
           button.addEventListener('click', () => displayImage(i));
           thumbs.append(button);
         }
         if (images.length) displayImage(0);
-        else { photo.removeAttribute('src'); photo.hidden = true; noPhoto.hidden = false; count.textContent = ''; }
+        else { requestedOriginal = ''; originalLink.hidden = true; photo.removeAttribute('src'); photo.hidden = true; noPhoto.textContent = 'Image unavailable'; noPhoto.hidden = false; count.textContent = ''; }
       }
       photosTab.addEventListener('click', () => selectGallery('photos'));
       plansTab.addEventListener('click', () => selectGallery('plans'));
@@ -417,7 +558,7 @@
         if (event.key === 'ArrowRight') { event.preventDefault(); displayImage(activeIndex + 1); }
       });
       dialog.addEventListener('click', event => { if (event.target === dialog) { const r=dialog.getBoundingClientRect(); if(event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom) dialog.close(); } });
-      dialog.addEventListener('close', () => { document.body.style.overflow = previousOverflow; photo.removeAttribute('src'); if(returnFocus) returnFocus.focus(); });
+      dialog.addEventListener('close', () => { document.body.style.overflow = previousOverflow; requestedOriginal = ''; originalLink.hidden = true; photo.removeAttribute('src'); thumbs.replaceChildren(); if(returnFocus) returnFocus.focus(); });
       function makeCard(project) {
         const card = node('figure','project-card');
         const button = node('button','project-image');
@@ -426,8 +567,8 @@
         const url = getImages(project)[0];
         const placeholder = node('div','cms-no-photo','View project details');
         if (url) {
-          const img = node('img'); img.src = url; img.alt = field(project.title); img.loading = 'lazy';
-          img.addEventListener('error', () => img.replaceWith(placeholder), {once:true});
+          const img = node('img'); img.alt = field(project.title);
+          setPreview(img,project,url,'thumb',() => img.replaceWith(placeholder));
           button.append(img);
         } else button.append(placeholder);
         button.append(node('span','view-label','VIEW PROJECT ↗'));
@@ -443,18 +584,206 @@
           const p = node('p'); p.append(node('strong','',label+': '), document.createTextNode(value)); info.append(p);
         }
         card.append(button,caption,info);
+        if(projectLink(project)){const share=node('button','small-action project-share','Share project');share.type='button';share.addEventListener('click',()=>shareProject(project));card.append(share);}
         return card;
+      }
+      let siteSettings = {};
+      let phoneNumber = '919061665665';
+      let allProjects = [];
+      let analyticsLoaded = false;
+      let analyticsTag = '';
+      const safeHttps = value => {
+        try { const u = new URL(field(value)); return u.protocol === 'https:' && !u.username && !u.password ? u.href : ''; }
+        catch { return ''; }
+      };
+      const setText = (id,value) => { if (field(value)) byId(id).textContent = field(value); };
+      function projectLink(project) {
+        const id = field(project.id);
+        return /^[a-z0-9-]+$/.test(id) ? new URL('projects/'+id+'/',document.baseURI).href : '';
+      }
+      async function shareProject(project) {
+        const link = projectLink(project);
+        if (!link) return;
+        if (navigator.share) {
+          try { await navigator.share({title:field(project.title),url:link}); return; }
+          catch(error) { if (error.name === 'AbortError') return; }
+        }
+        try { await navigator.clipboard.writeText(link); byId('shareStatus').textContent = 'Project link copied'; byId('shareStatus').hidden=false; setTimeout(()=>byId('shareStatus').hidden=true,2500); }
+        catch { window.prompt('Copy this project link:',link); }
+      }
+      function renderSteps(rows, target, className) {
+        if (!Array.isArray(rows)) return;
+        target.replaceChildren();
+        rows.filter(r=>r && field(r.title)).forEach((r,i)=>{
+          const card=node('article',className);
+          card.append(node('div','num',String(i+1).padStart(2,'0')),node('h3','',field(r.title)),node('p','',field(r.description)));
+          target.append(card);
+        });
+      }
+      function setLink(id, url) {
+        const link=byId(id); link.hidden=!url;
+        if (url) link.href=url; else link.removeAttribute('href');
+      }
+      function renderSettings(settings) {
+        siteSettings = settings || {};
+        const s=siteSettings;
+        if (field(s.site_name) && field(s.site_name)!=='SR Designers') document.querySelector('.brand-name').textContent=field(s.site_name);
+        setText('heroHeading',s.hero_heading);setText('heroText',s.hero_text);
+        setText('aboutText',s.about_text);setText('aboutSlogan',s.slogan);setText('projectIntro',s.projects_intro);
+        setText('contactName',s.site_name);
+        if(field(s.slogan)&&field(s.slogan)!=='Inspired Design for Future.')document.querySelector('.brand-slogan').textContent=field(s.slogan);
+        const hero=assetUrl(s.hero_preview)||assetUrl(s.hero_image);
+        if(hero) byId('home').style.backgroundImage='linear-gradient(90deg, rgba(25,25,25,.86), rgba(25,25,25,.25)), url('+JSON.stringify(hero)+')';
+        if(Array.isArray(s.services)&&s.services.some(r=>r&&field(r.title))) renderSteps(s.services,byId('serviceGrid'),'service');
+        const process=Array.isArray(s.process)?s.process:[];
+        renderSteps(process,byId('processGrid'),'process-card');
+        byId('design-process').hidden=s.show_process===false || !byId('processGrid').children.length;
+        byId('processNav').hidden=byId('design-process').hidden;
+        const addr=field(s.address);
+        if(addr){byId('officeAddress').textContent=addr;byId('officeAddress').style.whiteSpace='pre-line';}
+        function updatePhone(value,linkId,buttonId,wrapId) {
+          const raw=field(value),digits=raw.replace(/\D/g,'');
+          const indian=digits.length===10?digits:(digits.length===12&&digits.startsWith('91')?digits.slice(2):'');
+          const display=indian?'+91 '+indian.slice(0,4)+' '+indian.slice(4,7)+' '+indian.slice(7):raw;
+          const tel=indian?'+91'+indian:(digits.length>=7&&digits.length<=15?(raw.startsWith('+')?'+':'')+digits:'');
+          byId(linkId).textContent=display;
+          setLink(linkId,tel?'tel:'+tel:'');
+          setLink(buttonId,tel?'tel:'+tel:'');
+          if(wrapId)byId(wrapId).hidden=!tel;
+        }
+        updatePhone(Object.hasOwn(s,'phone')?s.phone:'+91 9061 665 665','officePhone','callLink');
+        updatePhone(Object.hasOwn(s,'phone_secondary')?s.phone_secondary:'+91 8089 665 665','officePhoneSecondary','callLinkSecondary','secondaryPhoneWrap');
+        if(Object.hasOwn(s,'whatsapp'))phoneNumber=field(s.whatsapp).replace(/\D/g,'');
+        const wa=/^\d{7,15}$/.test(phoneNumber)?'https://wa.me/'+phoneNumber:'';
+        setLink('whatsappLink',wa);setLink('floatingWA',s.show_floating_whatsapp===false?'':wa);
+        byId('enquiryForm').hidden=s.show_enquiry===false || !wa;
+        if(Array.isArray(s.services)&&s.services.some(r=>r&&field(r.title))) {
+          const sel=byId('enquiryService');sel.replaceChildren(new Option('Choose service',''));
+          for(const r of s.services)if(r&&field(r.title))sel.append(new Option(field(r.title),field(r.title)));
+          sel.append(new Option('Other','Other'));
+        }
+        const social=byId('socialLinks');social.replaceChildren();
+        for(const [label,key] of [['Instagram','instagram'],['Facebook','facebook'],['YouTube','youtube']]){
+          const url=safeHttps(s[key]);if(!url)continue;
+          const a=node('a','',label);a.href=url;a.target='_blank';a.rel='noopener';social.append(a);
+        }
+        const map=safeHttps(s.map_url)||(addr?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(addr):'');
+        if(map){const a=node('a','','Office location');a.href=map;a.target='_blank';a.rel='noopener';social.append(a);}
+        if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field(s.email))){const a=node('a','','Email');a.href='mailto:'+field(s.email);social.append(a);}
+        setupAnalytics(field(s.analytics_id));
+      }
+      function setupAnalytics(id) {
+        if(!/^G-[A-Z0-9]+$/.test(id))return;
+        analyticsTag=id;const key='srd-analytics-v1-'+id;
+        const load=()=>{
+          window['ga-disable-'+id]=false;
+          if(analyticsLoaded){window.gtag?.('consent','update',{analytics_storage:'granted'});return;}
+          analyticsLoaded=true;window.dataLayer=window.dataLayer||[];
+          window.gtag=function(){window.dataLayer.push(arguments);};
+          window.gtag('js',new Date());
+          window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+          window.gtag('config',id,{send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false});
+          const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);document.head.append(script);
+        };
+        const banner=byId('analyticsConsent'),button=byId('analyticsSettings');button.hidden=false;
+        let saved=null;try{saved=localStorage.getItem(key);}catch{}
+        if(saved==='allow')load();else if(saved!=='deny')banner.hidden=false;
+        byId('analyticsAccept').onclick=()=>{try{localStorage.setItem(key,'allow');}catch{}banner.hidden=true;load();};
+        byId('analyticsDecline').onclick=()=>{try{localStorage.setItem(key,'deny');}catch{}window['ga-disable-'+id]=true;window.gtag?.('consent','update',{analytics_storage:'denied'});banner.hidden=true;};
+        button.onclick=()=>{banner.hidden=false;};
+      }
+      byId('enquiryForm').addEventListener('submit',event=>{
+        event.preventDefault();if(!/^\d{7,15}$/.test(phoneNumber))return;
+        const data=new FormData(event.currentTarget);
+        const message=['Hello SR Designers, I would like to enquire about a project.','','Name: '+data.get('name'),'Phone: '+data.get('phone'),'Location: '+data.get('location'),'Service: '+data.get('service'),'Requirements: '+data.get('requirements')].join('\n');
+        window.open('https://wa.me/'+phoneNumber+'?text='+encodeURIComponent(message),'_blank','noopener');
+      });
+      function renderTestimonials(rows) {
+        const target=byId('reviewGrid');target.replaceChildren();
+        for(const r of Array.isArray(rows)?rows:[]){
+          if(!r||!field(r.client)||!field(r.feedback))continue;
+          const card=node('article','review-card');
+          const src=assetUrl(r.photo_preview)||assetUrl(r.photo);
+          if(src){const img=node('img');img.alt='';img.loading='lazy';img.src=src;card.append(img);}
+          const rating=Math.round(Number(r.rating));
+          if(rating>=1&&rating<=5){const stars=node('div','review-stars','★'.repeat(rating)+'☆'.repeat(5-rating));stars.setAttribute('aria-label',rating+' out of 5 stars');card.append(stars);}
+          card.append(node('h3','',field(r.client)));
+          if(field(r.project))card.append(node('span','review-project',field(r.project)));
+          card.append(node('p','',field(r.feedback)));target.append(card);
+        }
+        byId('testimonials').hidden=siteSettings.show_testimonials===false||!target.children.length;
+        byId('reviewsNav').hidden=byId('testimonials').hidden;
+      }
+      function renderComparisons(projects) {
+        const target=byId('compareGrid');target.replaceChildren();
+        for(const p of projects){
+          const before=assetUrl(p.before_image),after=assetUrl(p.after_image);
+          if(!before||!after)continue;
+          const card=node('article','compare-card'), stage=node('div','compare-stage');
+          card.append(node('h3','',field(p.title)));
+          for(const [src,cls,label] of [[after,'after',field(p.after_label)||'Final visualization'],[before,'before',field(p.before_label)||'Concept / before']]){
+            const img=node('img',cls);img.alt=field(p.title)+' — '+label;setPreview(img,p,src,'display');stage.append(img);
+          }
+          stage.append(node('div','compare-line'));card.append(stage);
+          const labels=node('div','compare-labels');labels.append(node('span','',field(p.before_label)||'Concept / before'),node('span','',field(p.after_label)||'Final visualization'));card.append(labels);
+          const slider=node('input');slider.type='range';slider.min='0';slider.max='100';slider.value='50';slider.setAttribute('aria-label','Compare before and after images for '+field(p.title));slider.addEventListener('input',()=>stage.style.setProperty('--split',slider.value+'%'));card.append(slider);
+          target.append(card);
+        }
+        byId('comparisons').hidden=siteSettings.show_comparisons===false||!target.children.length;
+        byId('compareNav').hidden=byId('comparisons').hidden;
+      }
+      const filterKeys=[['categoryFilter','category'],['yearFilter','year'],['typeFilter','project_type'],['locationFilter','location'],['statusFilter','status']];
+      function areaSqFt(value){
+        const raw=field(value).toLowerCase().replace(/,/g,'');const match=raw.match(/\d+(?:\.\d+)?/);
+        if(!match)return NaN;const n=Number(match[0]);
+        return /sq\.?\s*m\b|m²|m2|square met/.test(raw)?n*10.7639:/sq\.?\s*ft|ft²|ft2|square feet/.test(raw)?n:NaN;
+      }
+      function renderFiltered(){
+        const query=byId('projectSearch').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        const selected=byId('areaFilter').value;
+        const shown=allProjects.filter(p=>{
+          const hay=[p.title,p.client,p.location,p.year,p.category,p.area,p.style,p.status,p.project_type,p.scope,p.bedrooms,p.floors].map(field).join(' ').toLowerCase();
+          if(!query.every(q=>hay.includes(q)))return false;
+          if(!filterKeys.every(([id,key])=>!byId(id).value||field(p[key])===byId(id).value))return false;
+          if(selected){const n=areaSqFt(p.area);if(!Number.isFinite(n))return false;if(selected==='small'&&n>=1500||selected==='medium'&&(n<1500||n>=2500)||selected==='large'&&n<2500)return false;}
+          return true;
+        });
+        grid.replaceChildren(...shown.map(makeCard));
+        byId('resultCount').textContent=shown.length+' of '+allProjects.length+' projects';
+        if(!shown.length)grid.append(node('p','note','No projects match your search.'));
+      }
+      function initProjects(projects){
+        allProjects=projects.filter(p=>p&&field(p.title));
+        for(const [id,key] of filterKeys){
+          const select=byId(id);
+          const values=[...new Set(allProjects.map(p=>field(p[key])).filter(Boolean))];
+          values.sort((a,b)=>key==='year'?Number(b)-Number(a):a.localeCompare(b));
+          for(const val of values)select.append(new Option(val,val));
+          select.addEventListener('change',renderFiltered);
+        }
+        byId('areaFilter').addEventListener('change',renderFiltered);
+        byId('projectSearch').addEventListener('input',renderFiltered);
+        byId('clearFilters').onclick=()=>{byId('projectSearch').value='';for(const [id] of filterKeys)byId(id).value='';byId('areaFilter').value='';renderFiltered();};
+        byId('projectFilters').hidden=false;byId('galleryResults').hidden=false;renderFiltered();
+        const featured=allProjects.filter(p=>p.featured===true).slice(0,4);
+        byId('featuredGallery').replaceChildren(...featured.map(makeCard));
+        byId('featured').hidden=siteSettings.show_featured===false||!featured.length;
+        byId('featuredNav').hidden=byId('featured').hidden;
+        renderComparisons(allProjects);
+        const active=document.body.dataset.project;
+        if(active){const project=allProjects.find(p=>p.id===active);if(project){const candidate=[...grid.querySelectorAll('.project-image')].find(b=>b.getAttribute('aria-label')==='View '+field(project.title));open(project,candidate||null);}}
       }
       async function loadProjects() {
         try {
+          const settingsPromise=fetch(new URL('site.json',document.baseURI),{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
           const response = await fetch(new URL('projects.json',document.baseURI),{cache:'no-cache'});
           if (!response.ok) throw Error('Project list unavailable: '+response.status);
           const projects = await response.json();
           if (!Array.isArray(projects)) throw Error('Invalid project list');
-          const fragment = document.createDocumentFragment();
-          for (const project of projects) if (project && field(project.title)) fragment.append(makeCard(project));
-          grid.prepend(fragment);
-          if (!grid.children.length) grid.append(node('p', 'note', 'No projects are available yet.'));
+          const site=await settingsPromise;
+          renderSettings(site.settings||{});
+          renderTestimonials(site.testimonials||[]);
+          initProjects(projects);
         } catch(error) { console.warn('CMS projects could not be loaded.',error); grid.append(node('p','note','Projects are temporarily unavailable. Please refresh the page.')); }
       }
       loadProjects();
