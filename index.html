@@ -741,6 +741,133 @@ footer strong{color:#343434}
  #contact .enquiry{padding:20px}
 }
 
+/* SR Designers | Professional studio design */
+:root{--orange:#ff7900;--ink:#272729;--dark:#272729;--grey:#626266;--line:#e3e3e3;--white:#fff;--light:#f6f6f6;--paper:#fff}
+body{background:white;color:#626266;font-family:Arial,Helvetica,sans-serif}
+header{background:#fff;border-bottom:2px solid #ff7900;padding:11px 5%;box-shadow:none;gap:24px}
+.brand img{width:58px;height:58px}
+.brand-name{font-size:26px;font-weight:750;letter-spacing:-.7px;color:#353535}
+.brand-name span,.brand-slogan span{color:#e56d00}
+.brand-slogan{color:#747474;font-size:10px}
+nav{gap:24px;align-items:center}
+nav a{font-size:12px;font-weight:650;letter-spacing:.3px;color:#414141}
+nav a:hover{color:#a64e00}
+nav a[href="#contact"]{background:#ff7900;border:1px solid #ff7900;color:#171717;border-radius:3px;padding:10px 17px;font-weight:750}
+nav a[href="#contact"]:hover{background:#ffa54d;border-color:#ffa54d}
+.menu-toggle{background:#fff;color:#333;border:1px solid #ddd}
+.nav-more{position:relative;font-size:12px;font-weight:650;color:#414141}
+.nav-more summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:5px}
+.nav-more summary::-webkit-details-marker{display:none}
+.nav-more summary::after{content:"";width:6px;height:6px;border-bottom:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg);margin-top:-3px}
+.nav-more[open] summary{color:#a64e00}
+.nav-more-links{position:absolute;top:calc(100% + 15px);right:0;min-width:185px;padding:8px;background:#fff;border:1px solid #ddd;box-shadow:0 8px 20px #0001}
+.nav-more-links a{display:block;padding:10px 11px;font-size:11px}
+.nav-more-links a:hover{background:#f7f7f7}
+main>section{padding:64px max(5%,calc((100% - 1320px)/2))}
+.hero{display:block;position:relative;isolation:isolate;min-height:clamp(535px,47vw,680px);padding:0;background:#303030!important;border:0;border-bottom:4px solid #ff7900;overflow:hidden}
+.hero-showcase,.hero-showcase[data-count="0"]{display:block;position:absolute;inset:0;z-index:-2}
+.hero .hero-visual,.hero-showcase[data-count="0"] .hero-visual{position:absolute;inset:0;width:100%;height:100%;min-height:0;background:#343434}
+.hero .hero-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 64%}
+.hero .hero-visual:after{position:absolute;inset:0;content:"";background:linear-gradient(90deg,#191919d6 0%,#1919199a 32%,#1919191c 72%),linear-gradient(0deg,#14141428,transparent 38%);pointer-events:none}
+.hero-visual figcaption{z-index:1;left:auto;right:0;bottom:0;background:#fff;color:#292929;border-top:3px solid #ff7900;padding:11px 22px;gap:15px;max-width:42%}
+.hero-visual figcaption strong{font-size:14px;font-weight:700}
+.hero-visual figcaption span{color:#666;font-size:11px}
+.hero-content{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;min-height:inherit;max-width:700px;padding:60px 0 65px max(6%,calc((100vw - 1320px)/2));pointer-events:none}
+.hero-content:before{display:block;width:55px;height:3px;content:"";background:#ff7900;margin-bottom:21px}
+.hero-title,.hero-copy{min-width:0}
+.hero .eyebrow{color:#ffb475;font-size:10px;font-weight:750;letter-spacing:1.8px}
+.hero h1{max-width:11ch;font-size:clamp(50px,5.55vw,86px);color:white;font-weight:700;line-height:1.03;letter-spacing:-.05em;margin:17px 0}
+.hero p{color:#f0f0f0;max-width:410px;font-size:15px;line-height:1.75}
+.hero-copy{padding:0}
+.hero-actions{margin-top:24px;gap:19px;pointer-events:auto}
+.btn{border-radius:3px}
+.hero .btn{background:#ff7900;border-color:#ff7900;color:#171717;font-weight:750;padding:15px 22px;font-size:12px}
+.hero .btn:hover{background:#ffa64f;border-color:#ffa64f}
+.hero .editorial-link{color:#fff;border-bottom-color:#ff7900;font-weight:650}
+.hero .editorial-link:hover{color:#ffad65}
+.heading{margin-bottom:28px}
+.heading small{color:#aa4e00;font-weight:650;font-size:10px;letter-spacing:1.5px}
+.heading h2{font-size:clamp(31px,3.4vw,48px);font-weight:650;letter-spacing:-.04em;color:#292929;line-height:1.15}
+.heading h2:after{background:#ff7900;width:37px;height:3px;margin-top:12px}
+.section-intro{color:#666;font-size:14px;line-height:1.75}
+.projects{background:#fff;border:0}
+.filter-controls{padding-top:15px;border-top:1px solid #e3e3e3}
+.filter-button{border-radius:3px;background:#fff;border:1px solid #d9d9d9;color:#333}
+.filter-button[aria-expanded="true"]{background:#ff7900;color:#151515;border-color:#ff7900}
+.filter-bar input,.features-toolbar select{background:#fff;border:1px solid #dedede;border-radius:3px}
+.gallery-results,.small-action{color:#666}
+#projectGallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px}
+#projectGallery .project-card:nth-child(n){display:flex;flex-direction:column;grid-column:auto;grid-template-areas:none;grid-template-columns:none;border:1px solid #e2e2e2;border-radius:3px;box-shadow:none;background:#fff;min-width:0;overflow:hidden}
+#projectGallery .project-card:hover{border-color:#e5ad7f;box-shadow:0 6px 16px #0001}
+#projectGallery .project-image{width:100%;min-height:0;grid-area:auto;display:block}
+#projectGallery .project-image img{width:100%;height:auto;aspect-ratio:4/3;min-height:0;max-height:none;object-position:50% 67%;object-fit:cover}
+#projectGallery .project-image .cms-no-photo{min-height:230px}
+#projectGallery .project-card:hover .project-image img{transform:scale(1.018)}
+#projectGallery .view-label{background:#fff;color:#252525;border-left:3px solid #ff7900;border-radius:0;padding:10px 13px;font-weight:750}
+#projectGallery figcaption{flex:1;grid-area:auto;display:flex;justify-content:flex-start;padding:20px 22px 21px;gap:0}
+#projectGallery .project-type-label{margin-bottom:7px;letter-spacing:.65px;font-size:10px}
+#projectGallery .project-title-row{margin-bottom:12px}
+#projectGallery .project-title-row strong{font-size:clamp(22px,2.1vw,29px);line-height:1.15;font-weight:700;letter-spacing:-.55px}
+#projectGallery .project-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;padding-top:12px}
+#projectGallery .project-fact.wide{grid-column:auto}
+#projectGallery .project-fact:last-child{grid-column:1/-1}
+#projectGallery .project-fact dt{font-size:10px;letter-spacing:.3px;margin-bottom:3px}
+#projectGallery .project-fact dd{font-size:13px;line-height:1.4}
+#projectGallery .project-view-details{margin-top:auto;padding:14px 0 6px;font-size:12px}
+#projectGallery .note{grid-column:1/-1}
+.featured{background:#f7f7f7;border-top:1px solid #e8e8e8}
+.featured .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+.featured .project-card{background:transparent}
+.about{background:#fff;border:0;border-bottom:1px solid #e8e8e8;gap:7%}
+.about .heading h2{color:#292929}
+.about p{color:#656565}
+#services{background:#f7f7f7;border:0}
+.services{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.service{background:#fff;border:1px solid #e2e2e2;border-left:3px solid #ff7900;padding:22px;display:grid;grid-template-columns:38px 1fr;gap:6px 12px}
+.service .num{font-size:20px;font-weight:650;grid-row:span 2}
+.service h3{font-size:20px;color:#292929}
+.service p{grid-column:2;font-size:13px}
+#design-process,#comparisons,#testimonials{background:#fff}
+.process-card,.review-card,.compare-card{border-top:1px solid #ddd;background:#fff}
+#contact{background:#f7f7f7}
+footer{background:white;border-top:1px solid #dedede;color:#666}
+@media(max-width:1050px){
+ header{padding:10px 4%}
+ nav{gap:14px}
+ .hero-content{max-width:600px;padding-left:6%}
+ #projectGallery figcaption{padding:19px}
+}
+@media(max-width:760px){
+ header{padding:8px 5%;border-bottom:2px solid #ff7900}
+ .brand img{width:49px;height:49px}
+ .brand-name{font-size:22px}
+ header nav{gap:14px;align-items:center}
+ nav a[href="#contact"]{padding:7px 12px}
+ .nav-more{position:static}
+ .nav-more-links{position:static;box-shadow:none;margin-top:9px;min-width:0}
+ main>section{padding:44px 5%}
+ .hero{display:block;min-height:0;padding:0}
+ .hero-content{min-height:560px;max-width:none;padding:148px 6% 70px;justify-content:flex-end}
+ .hero .hero-visual:after{background:linear-gradient(0deg,#161616e8 0%,#191919a8 44%,#17171712 100%)}
+ .hero-content:before{margin-bottom:15px;width:40px}
+ .hero h1{font-size:clamp(42px,11vw,61px);margin:12px 0}
+ .hero p{font-size:14px}
+ .hero-actions{gap:13px;margin-top:18px}
+ .hero .btn{padding:12px 15px;font-size:11px}
+ .hero .editorial-link{font-size:11px}
+ .hero-visual figcaption{max-width:95%;padding:8px 12px;gap:8px}
+ .hero-visual figcaption strong{font-size:12px}
+ .hero-visual figcaption span{font-size:10px}
+ #projectGallery,.featured .gallery,.featured .gallery:has(> :only-child){grid-template-columns:1fr;gap:22px}
+ #projectGallery .project-card:nth-child(n){grid-column:1}
+ #projectGallery .project-image img{height:auto;aspect-ratio:4/3}
+ #projectGallery figcaption{padding:17px}
+ #projectGallery .project-title-row strong{font-size:23px}
+ .services{grid-template-columns:1fr}
+ .service{padding:18px}
+}
+@media(max-width:380px){.hero-content{padding-inline:5%}.hero .btn{padding:12px}.hero h1{font-size:40px}}
+
 </style>
 </head>
 <body>
@@ -756,12 +883,14 @@ footer strong{color:#343434}
     <nav id="mainNavigation" aria-label="Main navigation">
       <a href="#home">HOME</a>
       <a href="#projects">PROJECTS</a>
-      <a href="#featured" id="featuredNav" hidden>FEATURED</a>
       <a href="#about">STUDIO</a>
-      <a href="#services">EXPERTISE</a>
-      <a href="#design-process" id="processNav" hidden>PROCESS</a>
-      <a href="#comparisons" id="compareNav" hidden>BEFORE &amp; AFTER</a>
-      <a href="#testimonials" id="reviewsNav" hidden>REVIEWS</a>
+      <a href="#services">SERVICES</a>
+      <details class="nav-more" id="moreNavigation"><summary>MORE</summary><div class="nav-more-links">
+        <a href="#featured" id="featuredNav" hidden>FEATURED</a>
+        <a href="#design-process" id="processNav" hidden>DESIGN PROCESS</a>
+        <a href="#comparisons" id="compareNav" hidden>BEFORE &amp; AFTER</a>
+        <a href="#testimonials" id="reviewsNav" hidden>REVIEWS</a>
+      </div></details>
       <a href="#contact">CONTACT</a>
     </nav>
   </header>
@@ -780,7 +909,7 @@ footer strong{color:#343434}
       </div><div class="hero-showcase" id="heroShowcase" data-count="0"><figure class="hero-visual" id="heroVisual">
         <button type="button" id="heroMainButton" class="hero-main-button" disabled aria-label="Homepage project photograph"><img id="heroImage" alt="SR Designers project" decoding="sync" fetchpriority="high" hidden></button>
         <figcaption id="heroCaption" hidden><strong id="heroProjectName"></strong><span id="heroProjectLocation"></span></figcaption>
-      </figure><div class="showcase-stack" id="showcaseStack" hidden></div></div>
+      </figure></div>
     </section>
 
     
@@ -1321,25 +1450,6 @@ footer strong{color:#343434}
           mainButton.setAttribute('aria-label','View '+field(associated.title));
           mainButton.onclick=()=>open(associated,mainButton);
         }
-        const showcase=byId('heroShowcase'), stack=byId('showcaseStack');
-        const ranked=allProjects.slice().sort((a,b)=>Number(b.featured===true)-Number(a.featured===true));
-        const used=new Set(primaryURL?[primaryURL]:[]);
-        const showcaseProjects=[];
-        for(const project of ranked){
-          const original=getGalleryGroups(project).photos[0];
-          if(!original||used.has(original))continue;
-          used.add(original);showcaseProjects.push({project,original});
-          if(showcaseProjects.length===2)break;
-        }
-        stack.replaceChildren();
-        for(const {project,original} of showcaseProjects){
-          const button=node('button','showcase-card');button.type='button';button.setAttribute('aria-label','View '+field(project.title));
-          const img=node('img');img.alt=field(project.title)+' architectural project';img.decoding='async';img.loading='eager';
-          const preview=variant(project,original,'display');img.src=preview;img.onerror=()=>{if(img.src!==original)img.src=original;else{img.onerror=null;button.remove();stack.hidden=!stack.childElementCount;showcase.dataset.count=String(stack.childElementCount);}};
-          const caption=node('span','showcase-label');caption.append(node('strong','',field(project.title)),node('span','','View project'));
-          button.append(img,caption);button.addEventListener('click',()=>open(project,button));stack.append(button);
-        }
-        stack.hidden=!showcaseProjects.length;showcase.dataset.count=String(showcaseProjects.length);
         for(const [id,key] of filterKeys){
           const select=byId(id);
           const values=[...new Set(allProjects.map(p=>field(p[key])).filter(Boolean))];
@@ -1356,6 +1466,8 @@ footer strong{color:#343434}
         byId('featured').hidden=siteSettings.show_featured===false||!featured.length;
         byId('featuredNav').hidden=byId('featured').hidden;
         renderComparisons(allProjects);
+        byId('moreNavigation').hidden=['featuredNav','processNav','compareNav','reviewsNav'].every(id=>byId(id).hidden);
+        byId('moreNavigation').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>byId('moreNavigation').open=false));
         const active=document.body.dataset.project;
         if(active){const project=allProjects.find(p=>p.id===active);if(project){const candidate=[...grid.querySelectorAll('.project-image')].find(b=>b.getAttribute('aria-label')==='View '+field(project.title));open(project,candidate||null);}}
       }
