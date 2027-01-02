@@ -183,6 +183,7 @@ jobs:
             if(Object.hasOwn(sourceSettings,k)) settings[k]=field(sourceSettings[k]);
           }
           settings.hero_image=imagePath(sourceSettings.hero_image);
+          settings.hero_slides=Array.isArray(sourceSettings.hero_slides)?[...new Set(sourceSettings.hero_slides.map(imagePath).filter(Boolean))].slice(0,12):[];
           for(const k of ['services','process']) if(Array.isArray(sourceSettings[k])) settings[k]=sourceSettings[k].filter(r=>r&&field(r.title)).map(r=>({title:field(r.title),description:field(r.description)}));
           for(const k of ['show_featured','show_process','show_comparisons','show_testimonials','show_enquiry','show_floating_whatsapp']) if(typeof sourceSettings[k]==='boolean') settings[k]=sourceSettings[k];
           const reviewSource=readYaml('content/testimonials.yml',[]);
@@ -265,6 +266,7 @@ jobs:
               settings = data.get('settings', {})
               if settings.get('hero_image'):
                   settings['hero_preview'] = variants(settings['hero_image'], True).get('display', settings['hero_image'])
+              settings['hero_slide_previews'] = [variants(source, True).get('display', source) for source in settings.get('hero_slides', [])]
               for review in data.get('testimonials', []):
                   if review.get('photo'):
                       review['photo_preview'] = variants(review['photo'], False).get('thumb', review['photo'])
@@ -300,7 +302,7 @@ jobs:
             }
             return result;
           }
-          const rootImage=publicImage(s.hero_preview||s.hero_image||(projects[0]?.image_variants?.[projects[0]?.cover]?.display)||projects[0]?.cover);
+          const rootImage=publicImage(s.hero_slide_previews?.[0]||s.hero_slides?.[0]||s.hero_preview||s.hero_image||(projects[0]?.image_variants?.[projects[0]?.cover]?.display)||projects[0]?.cover);
           fs.writeFileSync(path.join(output,'index.html'),html({title,description,url:root.href,image:rootImage}));
           const urls=[root.href];
           for(const p of projects) {
