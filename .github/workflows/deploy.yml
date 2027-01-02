@@ -179,7 +179,7 @@ jobs:
           }
           const sourceSettings = readYaml('content/site-settings.yml',{});
           const settings = {};
-          for(const k of ['site_name','hero_heading','hero_text','slogan','about_text','projects_intro','address','phone','phone_secondary','whatsapp','email','instagram','facebook','youtube','map_url','site_url','seo_title','seo_description','analytics_id']) {
+          for(const k of ['site_name','hero_heading','hero_text','slogan','about_text','projects_intro','completed_projects','address','phone','phone_secondary','whatsapp','email','instagram','facebook','youtube','map_url','site_url','seo_title','seo_description','analytics_id']) {
             if(Object.hasOwn(sourceSettings,k)) settings[k]=field(sourceSettings[k]);
           }
           settings.hero_image=imagePath(sourceSettings.hero_image);
