@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="SR Designers, Chettikulangara, Kerala — architectural planning, 2D floor plans, 3D exterior design, interiors and architectural visualization.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#202124">
   <title>SR DESIGNERS | Chettikulangara</title>
   <style>
     :root {
@@ -232,6 +232,438 @@
     @media(max-width:760px){.features-toolbar{grid-template-columns:1fr 1fr}.features-toolbar label:first-child{grid-column:1/-1}.enquiry-grid{grid-template-columns:1fr}.enquiry{padding:17px}.floating-wa{right:12px;bottom:12px}.cms-share{font-size:11px;padding:8px}.compare-grid{grid-template-columns:1fr}}
     .contact-numbers { display:flex; flex-direction:column; align-items:center; gap:2px; margin:12px 0; color:#eee; }
     .contact-numbers a { display:block; text-decoration:none; color:inherit; white-space:nowrap; }
+    /* SR Designers – warm architectural editorial design */
+    :root{
+      --orange:#b45a30;--grey:#67635c;--dark:#282a25;--light:#eee9e1;--white:#faf8f3;
+      --paper:#f6f2ea;--line:#d9d2c5;--ink:#272923;--serif:Georgia,"Times New Roman",serif;
+    }
+    html{scroll-padding-top:104px}
+    main section[id]{scroll-margin-top:104px}
+    body{background:var(--paper);color:var(--grey);font-family:Arial,Helvetica,sans-serif;line-height:1.65}
+    :focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+    header{background:rgba(250,248,243,.98);border-bottom:1px solid var(--line);padding:15px 5%;box-shadow:none;gap:24px}
+    .brand{gap:12px}
+    .brand img{width:67px;max-height:67px;object-fit:contain}
+    .brand-copy{justify-content:center;align-self:auto;padding:0;gap:3px}
+    .brand-name{font-family:var(--serif);color:var(--ink);font-size:28px;font-weight:400;letter-spacing:-.9px;line-height:1}
+    .brand-name span{color:var(--orange)}
+    .brand-slogan{color:#81796f;font-size:10px;font-weight:600;letter-spacing:.2px}
+    .brand-slogan span{color:inherit}
+    nav{justify-content:flex-end;align-items:center;column-gap:19px;row-gap:9px}
+    nav a{font-size:11px;letter-spacing:1px;font-weight:600;color:#494943;white-space:nowrap}
+    nav a[href="#contact"]{border-bottom:1px solid var(--orange);padding:3px 0}
+    .menu-toggle{display:none;background:none;border:1px solid var(--line);width:43px;height:40px;color:var(--ink);font:600 12px Arial;cursor:pointer}
+    .menu-toggle span{display:block;width:17px;height:1px;background:currentColor;margin:4px auto}
+    main>section{padding:88px max(6%,calc((100% - 1350px)/2));max-width:none}
+    .hero{min-height:0;padding:28px 5% 42px;display:grid;grid-template-columns:minmax(320px,.91fr) minmax(0,1.35fr);gap:4.5%;align-items:center;background:var(--paper)!important;color:var(--ink);border:0}
+    .hero-content{max-width:640px;padding:33px 0 40px 16px}
+    .eyebrow,.heading small{font:600 11px Arial,sans-serif;color:var(--orange);letter-spacing:2px;text-transform:uppercase}
+    .hero h1{font-family:var(--serif);font-weight:400;letter-spacing:-.055em;line-height:1.01;font-size:clamp(48px,6.1vw,102px);text-transform:none;margin:23px 0;max-width:12ch;white-space:pre-line}
+    .hero p{color:#69645b;max-width:450px;font-size:15px;line-height:1.8}
+    .hero-actions{display:flex;gap:19px;align-items:center;flex-wrap:wrap;margin-top:29px}
+    .editorial-link{display:inline-flex;gap:14px;align-items:center;font-size:12px;letter-spacing:.6px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:6px;font-weight:700}
+    .editorial-link:hover{color:var(--orange)}
+    .hero-visual{position:relative;min-width:0;min-height:420px;height:clamp(420px,42vw,660px);background:#c9c1b3;overflow:hidden}
+    .hero-visual img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+    .hero-visual figcaption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#171812b8);padding:38px 19px 17px;color:#fff;font-size:12px;letter-spacing:.25px}
+    .hero-visual figcaption strong{font-weight:500;display:block;font-family:var(--serif);font-size:23px}
+    .hero-visual figcaption span{color:#f0ece4;font-size:12px}
+    .btn{border-radius:0;background:var(--ink);color:white;font-size:11px;font-weight:600;letter-spacing:.7px;padding:13px 19px;margin:0;text-decoration:none;border:1px solid var(--ink)}
+    .btn:hover{background:var(--orange);border-color:var(--orange);transform:none}
+    .heading{text-align:left;margin-bottom:34px;max-width:850px}
+    .heading h2{font-family:var(--serif);font-weight:400;line-height:1.09;color:var(--ink);font-size:clamp(34px,4.4vw,64px);letter-spacing:-.045em;margin-top:9px;text-transform:none}
+    .section-intro{font-size:15px;line-height:1.75;color:var(--grey);margin:14px 0 0;max-width:720px}
+    .featured{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .projects{background:var(--paper)}
+    .gallery,.featured .gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:35px 24px}
+    .gallery .project-card{grid-column:span 6;min-width:0}
+    #projectGallery .project-card:nth-child(4n+1),#projectGallery .project-card:nth-child(4n+4){grid-column:span 7}
+    #projectGallery .project-card:nth-child(4n+2),#projectGallery .project-card:nth-child(4n+3){grid-column:span 5}
+    .featured .gallery:has(> :only-child){grid-template-columns:repeat(12,minmax(0,1fr));justify-content:initial}
+    .featured .gallery:has(> :only-child) .project-card{grid-column:span 8}
+    .project-card{background:transparent;border-radius:0;overflow:visible;box-shadow:none;transition:none;position:relative}
+    .project-card:hover{transform:none;box-shadow:none}
+    .project-image{background:#c9c1b3;border-radius:0}
+    .project-image img{height:clamp(255px,30vw,440px);width:100%;max-height:none;object-fit:cover;transition:transform .45s ease}
+    .project-card:hover .project-image img{transform:scale(1.025)}
+    .view-label{right:13px;bottom:13px;color:#fff;background:#292923cf;font-size:10px;font-weight:600;letter-spacing:.8px;padding:8px 12px}
+    .gallery figcaption{padding:17px 0 14px;min-width:0;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--line);color:var(--ink)}
+    .gallery figcaption strong{font-family:var(--serif);font-size:clamp(22px,2.3vw,33px);line-height:1.18;font-weight:400;letter-spacing:-.6px}
+    .gallery figcaption span{font-size:12px;line-height:1.5;letter-spacing:.2px;color:var(--grey)}
+    .project-title-row{display:flex;align-items:start;justify-content:space-between;gap:12px}
+    .project-title-row strong{min-width:0;overflow-wrap:anywhere}
+    .project-share{border:0;text-decoration:none;background:none;display:inline-flex;align-items:center;gap:5px;padding:3px 0;color:#72513d;font-size:11px;margin:2px 0 0;white-space:nowrap;font-weight:600;cursor:pointer}
+    .project-share:hover{color:var(--orange);text-decoration:underline}
+    .project-tag{border-radius:0;background:#eee1d2;color:#734221;letter-spacing:.5px;font-weight:600}
+    .filter-controls{border-top:1px solid var(--line);padding-top:18px;margin-bottom:18px}
+    .filter-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:13px;align-items:end}
+    .filter-bar label{display:grid;gap:5px;font-size:11px;font-weight:600;letter-spacing:.3px;color:var(--ink)}
+    .filter-bar input,.features-toolbar select{width:100%;min-width:0;background:#fbf9f4;border:1px solid var(--line);border-radius:0;padding:12px 13px;color:var(--ink);font:14px Arial}
+    .filter-button{height:43px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 17px;cursor:pointer;font-weight:600;font-size:12px}
+    .filter-button[aria-expanded="true"]{background:var(--ink);color:white}
+    .features-toolbar{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:15px 0 0;margin:0}
+    .features-toolbar label{font-size:11px;letter-spacing:.2px}
+    .gallery-results{margin:0 0 21px;font-size:12px;color:#756e63}
+    .small-action{border-radius:0;border:0;background:transparent;color:#80502f;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+    .gallery>.note{grid-column:1/-1;text-align:left}
+    .about{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6%;text-align:left;align-items:start;background:#e9e3d8;border-top:1px solid var(--line)}
+    .about .heading{margin:0}
+    .about p{font-size:17px;margin:0;line-height:1.85;max-width:800px}
+    .about .about-copy p+p{margin-top:21px}
+    .about strong{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--orange)}
+    #services{background:var(--white)}
+    .services{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px}
+    .service{background:transparent;border-radius:0;border-left:0;border-top:1px solid var(--line);padding:26px 0 30px;display:grid;grid-template-columns:52px 1fr;gap:6px 12px}
+    .service .num{grid-row:span 2;font:400 21px var(--serif);color:var(--orange)}
+    .service h3{font:400 26px/1.2 var(--serif);margin:0;color:var(--ink)}
+    .service p{grid-column:2;font-size:14px;line-height:1.75}
+    #design-process{background:var(--paper)}
+    .process-grid{grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:17px}
+    .process-card,.review-card,.compare-card{border-radius:0;background:transparent;border:0;border-top:1px solid var(--line);padding:21px 0}
+    .process-card .num{font:400 27px var(--serif);color:var(--orange)}
+    .process-card h3,.review-card h3,.compare-card h3{font-family:var(--serif);font-size:24px;font-weight:400;line-height:1.2;color:var(--ink)}
+    .process-card p,.review-card p{font-size:14px}
+    #comparisons{background:var(--white)}
+    .compare-grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+    .compare-stage{border-radius:0;aspect-ratio:3/2;background:#ded8cc}
+    #testimonials{background:#e9e3d8}
+    .review-grid{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px}
+    .review-card p{font-family:var(--serif);font-size:19px;color:#3d3e36;line-height:1.65}
+    .contact{background:#282b25;color:#eeeae2;border-top:0;text-align:left}
+    .contact .heading h2{color:#f6f3eb}
+    .contact .heading small{color:#d99c75}
+    .contact-inner{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8%;align-items:start}
+    .contact-details .heading{margin-bottom:27px}
+    .contact-details p{color:#d9d4c9;font-size:15px;margin:11px 0}
+    .contact-details #contactName{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;color:#f3eee4}
+    .contact-numbers{align-items:flex-start;font:400 25px/1.5 var(--serif);color:#f5f1e8;gap:0;margin:25px 0}
+    .contact-numbers a{text-decoration:none!important}
+    .contact-links{display:flex;flex-wrap:wrap;gap:7px}
+    .contact-links .btn{background:transparent;border:1px solid #918d80;color:#f6f4ed}
+    .contact-links .btn:hover{background:#b45a30;border-color:#b45a30}
+    .social-links{justify-content:flex-start;margin-top:26px;gap:6px}
+    .social-links a{border-radius:0;border-color:#63685c;color:#eee9df;font-size:12px}
+    .enquiry{background:#f4efe5;border-radius:0;padding:28px;margin:0;color:var(--ink);width:100%;max-width:none}
+    .enquiry h3{font:400 28px var(--serif);margin-bottom:23px}
+    .enquiry input,.enquiry select,.enquiry textarea{background:#fffdf7;border-radius:0;border-color:#d2c9ba}
+    .enquiry .btn{margin-top:20px;background:#44664d;border:1px solid #44664d}
+    .enquiry .btn:hover{background:#34503b}
+    .floating-wa{background:#46654b;bottom:18px;right:18px;font-size:12px;letter-spacing:.2px;box-shadow:0 2px 10px #0003}
+    footer{padding:25px 6%;border-top:1px solid #505247;color:#b6b4a9;background:#20221d;text-align:left;font-size:11px;letter-spacing:.6px}
+    footer strong{color:#dfc3a9;font-weight:600}
+    .cms-project-dialog{color:var(--ink);background:#f8f4eb;border-radius:0}
+    .cms-project-dialog::backdrop{background:#14150fdd}
+    .cms-view-toolbar,.cms-photo-area{background:#22251f}
+    .cms-full-view .cms-photo-area,.cms-project-dialog.cms-full-view{background:#171913}
+    .cms-view-title{font-family:var(--serif);font-weight:400;font-size:18px}
+    .cms-view-toggle,.cms-share,.cms-gallery-tabs button{border-radius:0;font-weight:500}
+    .cms-gallery-tabs button[aria-pressed=true]{background:#b45a30;border-color:#b45a30}
+    .cms-image-stage button{background:rgba(180,90,48,.93)}
+    .cms-details h2{font:400 clamp(28px,3vw,40px)/1.13 var(--serif);letter-spacing:-.5px}
+    .cms-details-description{font-size:15px;line-height:1.7}
+    @media(min-width:761px) and (max-width:1050px){
+      header{gap:12px;padding:12px 3%}nav{column-gap:12px}.brand img{width:54px}.brand-name{font-size:25px}.brand-slogan{font-size:9px}
+      .hero{gap:3%;grid-template-columns:minmax(260px,.92fr) minmax(0,1.1fr)}.hero-content{padding-left:0}
+      .gallery .project-card,#projectGallery .project-card:nth-child(n){grid-column:span 6}
+    }
+    @media(max-width:760px){
+      header{position:sticky;top:0;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:space-between;padding:10px 5%;gap:0;border-bottom:1px solid var(--line)}
+      .brand img{width:50px;height:50px}.brand{gap:8px}.brand-name{font-size:24px}.brand-slogan{font-size:9px}
+      .menu-toggle{display:block}
+      header nav{display:none;flex:1 0 100%;padding:15px 0 8px;justify-content:flex-start;gap:15px 19px}
+      header nav.is-open{display:flex}
+      html{scroll-padding-top:84px}main section[id]{scroll-margin-top:84px}
+      main>section{padding:55px 6%}
+      .hero{grid-template-columns:1fr;gap:17px;padding:27px 5% 32px}
+      .hero-content{padding:13px 4px 4px}
+      .hero h1{font-size:clamp(45px,11.2vw,69px);max-width:14ch;margin:16px 0}
+      .hero p{font-size:14px}
+      .hero-actions{margin-top:20px}
+      .hero-visual{min-height:0;height:clamp(250px,70vw,430px)}
+      .hero-visual figcaption{padding:26px 12px 10px}
+      .hero-visual figcaption strong{font-size:20px}
+      .heading{margin-bottom:25px}
+      .gallery,.featured .gallery,.featured .gallery:has(> :only-child){display:grid;grid-template-columns:1fr;gap:25px}
+      .gallery .project-card,#projectGallery .project-card:nth-child(n),.featured .gallery:has(> :only-child) .project-card{grid-column:1}
+      .project-image img{height:clamp(210px,64vw,380px)}
+      .gallery figcaption{padding:14px 0 13px}
+      .gallery figcaption strong{font-size:25px}
+      .features-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .features-toolbar label:first-child{grid-column:auto}
+      .filter-bar{gap:8px}
+      .filter-button{padding:0 11px;font-size:11px}
+      .filter-bar input{font-size:13px;padding:12px 10px}
+      .about,.contact-inner{grid-template-columns:1fr;gap:25px}
+      .about p{font-size:16px}
+      .services{grid-template-columns:1fr;gap:0}
+      .service{grid-template-columns:40px 1fr}
+      .service h3{font-size:24px}
+      .process-grid{grid-template-columns:1fr 1fr;gap:16px}
+      .process-card h3{font-size:21px}
+      .compare-grid,.review-grid{grid-template-columns:1fr}
+      .contact-numbers{font-size:24px}
+      .enquiry{padding:20px}
+      .enquiry h3{font-size:26px}
+      .cms-view-title{font-size:15px}
+      .cms-share,.cms-view-toggle{font-size:11px;padding:7px}
+      .cms-view-toolbar .cms-dialog-close{width:32px;height:32px}
+      .floating-wa{right:12px;bottom:12px}
+    }
+    @media(max-width:380px){.brand-name{font-size:21px}.brand-slogan{font-size:8px}.process-grid{grid-template-columns:1fr}.cms-view-title{font-size:13px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+  /* SR Designers — Orange & Graphite portfolio */
+:root {
+  --orange:#ff7900; --dark:#242629; --ink:#222528; --grey:#62666a;
+  --paper:#fff; --white:#fff; --light:#f4f5f6; --line:#e2e4e6;
+  --serif:Arial,Helvetica,sans-serif;
+}
+body {background:white;color:var(--grey);font-family:Arial,Helvetica,sans-serif}
+header {background:#fff;border-bottom:3px solid var(--orange);padding:13px 4%;box-shadow:0 3px 18px #15181c0d}
+.brand-name {font-size:27px;font-weight:800;letter-spacing:-.8px;color:#34363a}
+.brand-name span,.brand-slogan span {color:#e36900}
+.brand-slogan {font-weight:700;color:#62666a;letter-spacing:.1px}
+nav a {font-size:11px;letter-spacing:.6px;color:#303337;font-weight:700}
+nav a:hover {color:#b34d00}
+nav a[href="#contact"] {background:#ff7900;color:#171717;padding:10px 15px;border:0}
+nav a[href="#contact"]:hover {background:#ffa74b}
+main>section {padding:72px max(5%,calc((100% - 1370px)/2))}
+.hero {padding:0;grid-template-columns:minmax(340px,41fr) minmax(0,59fr);gap:0;align-items:stretch;background:#242629!important;border-bottom:5px solid var(--orange);color:white;min-height:0}
+.hero-content {max-width:none;padding:70px 8% 70px 12%;display:flex;flex-direction:column;justify-content:center;position:relative}
+.hero-content:before {content:"";height:4px;width:55px;background:var(--orange);margin-bottom:26px;display:block}
+.eyebrow,.heading small {color:#b75000;font-size:11px;font-weight:800;letter-spacing:1.7px}
+.hero .eyebrow {color:#ff9b43}
+.hero h1 {font-size:clamp(43px,4.8vw,75px);font-weight:800;line-height:1.04;letter-spacing:-.045em;color:white;max-width:13ch;margin:20px 0}
+.hero p {color:#d8dadd;line-height:1.8;font-size:15px;max-width:440px}
+.hero-actions {gap:17px;margin-top:28px}
+.btn {border-radius:3px;background:#ff7900;color:#181818;border:1px solid #ff7900;padding:13px 19px;font-size:11px;font-weight:800;letter-spacing:.5px}
+.btn:hover {background:#ff9d42;border-color:#ff9d42;color:#181818}
+.editorial-link {color:white;border-bottom-color:#ff7900;font-weight:700}
+.editorial-link:hover {color:#ffae68}
+.hero-visual {height:100%;min-height:600px;background:#34363a}
+.hero-visual img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-visual figcaption {background:linear-gradient(transparent,#151515db);padding:48px 24px 19px}
+.hero-visual figcaption strong {font-weight:700;font-size:20px}
+.heading {max-width:none;margin-bottom:30px}
+.heading h2 {font-size:clamp(29px,3.3vw,47px);font-weight:800;letter-spacing:-.036em;margin:8px 0;color:var(--ink);line-height:1.12}
+.heading h2:after {content:"";display:block;width:38px;height:3px;background:var(--orange);margin-top:16px}
+.section-intro {max-width:800px;color:#62666a;font-size:14px;margin-top:15px}
+.featured {background:#fff;border:0;border-bottom:1px solid var(--line)}
+.projects {background:#f4f5f6}
+.gallery,.featured .gallery {grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+#projectGallery .project-card:nth-child(n),.gallery .project-card {grid-column:auto}
+.featured .gallery:has(> :only-child) {grid-template-columns:repeat(2,minmax(0,1fr))}
+.featured .gallery:has(> :only-child) .project-card {grid-column:span 1}
+.featured .gallery:has(> :only-child) .project-image img {height:clamp(290px,29vw,460px)}
+.project-card {background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;box-shadow:0 4px 14px #181a1c08;transition:box-shadow .2s,border-color .2s}
+.project-card:hover {box-shadow:0 9px 25px #181a1c17;border-color:#ff7900}
+.project-image {background:#e5e6e8}
+.project-image img {height:auto;aspect-ratio:4/3;object-fit:cover}
+.view-label {background:#ff7900;color:#181818;bottom:10px;right:10px;border-radius:2px;font-weight:800;letter-spacing:.5px}
+.gallery figcaption {padding:18px 16px 20px;border-bottom:0;gap:8px}
+.gallery figcaption strong {font-size:20px;font-weight:800;line-height:1.2;letter-spacing:-.4px}
+.gallery figcaption span {font-size:12px;color:#62666a}
+.project-share {color:#9d4600;font-size:11px;align-self:start}
+.project-tag {background:#fff0e1;color:#953e00}
+.filter-controls {border:0;border-top:1px solid #d7dadd;padding-top:20px}
+.filter-bar input,.features-toolbar select {background:white;border:1px solid #d6d9dc;border-radius:3px}
+.filter-button {background:#292b2d;color:#fff;border-radius:3px;border-color:#292b2d}
+.filter-button[aria-expanded="true"] {background:#ff7900;color:#171717;border-color:#ff7900}
+.gallery-results,.small-action {color:#884000}
+.about {background:#242629;color:#e7e8ea;border:0;border-left:7px solid #ff7900;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.about .heading h2 {color:#fff}
+.about .heading small {color:#ffa55d}
+.about p {color:#e4e6e8;font-size:16px}
+.about strong {font-size:21px;font-weight:700;color:#ff9b43}
+#services {background:#fff}
+.services {grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.service {display:flex;flex-direction:column;gap:10px;padding:25px 20px;background:#f4f5f6;border-top:4px solid #ff7900}
+.service .num,.process-card .num {font-size:24px;color:#b54c00;font-weight:800}
+.service h3 {font-size:20px;font-weight:750;line-height:1.2}
+.service p {font-size:13px;line-height:1.7}
+#design-process {background:#f4f5f6}
+.process-card,.review-card,.compare-card {border-top:3px solid #ff7900;padding:22px;background:#fff}
+.process-card h3,.review-card h3,.compare-card h3 {font-size:21px;font-weight:750;color:#282a2c}
+.process-card p,.review-card p {font-size:14px;color:#606368}
+.compare-stage {background:#e3e4e6}
+#testimonials {background:#f4f5f6}
+.review-card p {font-size:15px;line-height:1.7;font-family:Arial,Helvetica,sans-serif}
+.contact {background:#242629;color:#f1f2f3;border-top:5px solid #ff7900}
+.contact .heading h2 {color:#fff}
+.contact .heading small {color:#ffab64}
+.contact-details p {color:#e0e1e3}
+.contact-numbers {font-size:24px;font-weight:700;color:#fff}
+.contact-numbers a {text-decoration:none!important}
+.contact-links .btn {border-color:#ff7900;color:#ffad68}
+.contact-links .btn:hover {background:#ff7900;border-color:#ff7900;color:#171717}
+.social-links a {border-color:#6e7175;color:#fff}
+.enquiry {background:white;border-radius:4px;padding:28px;color:#27292b}
+.enquiry h3 {font-weight:800;font-size:24px}
+.enquiry input,.enquiry select,.enquiry textarea {background:#f8f9f9;border-color:#dfe1e3;border-radius:3px}
+.enquiry .btn {background:#ff7900;color:#171717;border-color:#ff7900}
+.enquiry .btn:hover {background:#ff9d42;border-color:#ff9d42}
+.floating-wa {background:#19774b;color:white}
+footer {background:#181a1c;border-color:#ff7900;color:#cecfd0}
+footer strong {color:#ff9c45}
+.cms-project-dialog {background:white;color:#242629}
+.cms-project-dialog::backdrop {background:#121314e5}
+.cms-view-toolbar,.cms-photo-area {background:#242629}
+.cms-full-view .cms-photo-area,.cms-project-dialog.cms-full-view {background:#171819}
+.cms-view-title,.cms-details h2 {font-weight:750}
+.cms-gallery-tabs button[aria-pressed=true],.cms-image-stage button {background:#ff7900;border-color:#ff7900;color:#171717}
+@media(max-width:1050px) {
+  header {padding:12px 3%;gap:12px}
+  .hero {grid-template-columns:42fr 58fr}
+  .hero-content {padding:46px 7% 46px 10%}
+  .hero-visual {min-height:500px}
+  .hero h1 {font-size:clamp(39px,4.8vw,65px)}
+  .gallery,.featured .gallery {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .services {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px) {
+  header {padding:10px 5%;border-bottom:3px solid #ff7900}
+  .brand-name {font-size:23px}
+  header nav {padding:12px 0;gap:12px 16px}
+  nav a[href="#contact"] {padding:6px 10px}
+  main>section {padding:46px 5%}
+  .hero {display:flex;flex-direction:column;padding:0;gap:0}
+  .hero-content {padding:35px 6% 32px}
+  .hero-content:before {margin-bottom:17px}
+  .hero h1 {font-size:clamp(42px,11vw,62px);margin:16px 0}
+  .hero-actions {margin-top:23px}
+  .hero-visual {min-height:0;height:clamp(270px,76vw,410px)}
+  .hero-visual figcaption {padding:30px 16px 12px}
+  .heading h2 {font-size:31px}
+  .gallery,.featured .gallery,.featured .gallery:has(> :only-child) {grid-template-columns:1fr;gap:19px}
+  .gallery .project-card,#projectGallery .project-card:nth-child(n),.featured .gallery:has(> :only-child) .project-card {grid-column:1}
+  .project-image img,.featured .gallery:has(> :only-child) .project-image img {height:auto;aspect-ratio:4/3}
+  .gallery figcaption {padding:15px}
+  .gallery figcaption strong {font-size:20px}
+  .about {grid-template-columns:1fr;gap:25px}
+  .services {grid-template-columns:1fr 1fr;gap:12px}
+  .service {padding:16px 13px}
+  .service h3 {font-size:17px}
+  .process-card,.review-card,.compare-card {padding:16px}
+  .enquiry {padding:20px}
+  .contact-numbers {font-size:23px}
+}
+@media(max-width:380px){.brand-name{font-size:20px}.services{grid-template-columns:1fr}.hero-content{padding-inline:5%}}
+
+  /* SR Designers Panorama - photography-led portfolio */
+:root{--orange:#ff7900;--ink:#202124;--dark:#202124;--grey:#616469;--line:#dfe1e4;--paper:#fff}
+header{background:#202124;border:0;padding:12px 5%;box-shadow:0 5px 20px #10101118}
+.brand img{width:58px;height:58px;background:#fff;border-radius:2px;padding:4px}
+.brand-name{color:white;font-size:25px;font-weight:800}
+.brand-name span,.brand-slogan span{color:#ff8d22}
+.brand-slogan{color:#d7d7da}
+nav a{color:#e9e9e9;font-size:11px;font-weight:600;letter-spacing:.5px}
+nav a:hover{color:#ffa14d}
+nav a[href="#contact"]{background:#ff7900;color:#202124;border-radius:3px;padding:10px 16px}
+.menu-toggle{color:white;border-color:#666}
+html{scroll-padding-top:90px}main section[id]{scroll-margin-top:90px}
+main>section{padding:64px max(5%,calc((100% - 1370px)/2))}
+.hero{display:block;position:relative;isolation:isolate;overflow:hidden;min-height:clamp(530px,47vw,690px);padding:0;border:0;background:#242629!important}
+.hero-visual{position:absolute;z-index:-2;inset:0;height:100%;min-height:0;margin:0}
+.hero-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 63%}
+.hero-visual:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(14,15,17,.88) 0%,rgba(15,16,18,.66) 38%,rgba(15,16,18,.12) 73%,rgba(15,16,18,.15) 100%),linear-gradient(0deg,#1118,transparent 28%)}
+.hero-content{position:relative;display:flex;min-height:inherit;max-width:780px;align-items:flex-start;justify-content:center;padding:65px 0 60px max(6%,calc((100vw - 1370px)/2));z-index:1}
+.hero-content:before{height:4px;width:64px;margin-bottom:20px}
+.hero .eyebrow{color:#ffad65;letter-spacing:1.8px}
+.hero h1{font-size:clamp(48px,6vw,92px);max-width:11ch;font-weight:800;line-height:1.02;letter-spacing:-.05em;margin:19px 0}
+.hero p{max-width:435px;color:#f4f4f4;font-size:15px;line-height:1.7;text-shadow:0 1px 3px #0009}
+.hero-actions{margin-top:23px}
+.hero .btn{padding:16px 23px;font-size:12px}
+.hero-visual figcaption{position:absolute;left:auto;right:0;bottom:0;padding:15px 26px 16px 32px;background:#202124e6;border-left:4px solid #ff7900;max-width:35%;z-index:1}
+.hero-visual figcaption strong{font-size:17px;font-weight:700}
+.hero-visual figcaption span{color:#eee}
+.projects{background:#fff}
+.projects .heading{margin-bottom:27px}
+.heading h2{font-size:clamp(32px,4vw,50px);font-weight:750}
+.heading h2:after{margin-top:12px}
+.section-intro{font-size:14px;color:#68696a}
+.portfolio-layout{display:grid;grid-template-columns:255px minmax(0,1fr);gap:35px;align-items:start;padding-top:20px;border-top:1px solid #dedfe1}
+.portfolio-results{min-width:0}
+.filter-controls{border:0;padding:18px;background:#f5f5f6;margin:0;border-top:4px solid #ff7900}
+.filter-bar{grid-template-columns:1fr;gap:10px}
+.filter-bar label{font-size:13px;color:#202124}
+.filter-bar input{font-size:13px;padding:12px 11px}
+.filter-button{width:100%;text-align:left;font-size:13px;height:43px}
+.features-toolbar{grid-template-columns:1fr;gap:10px}
+.features-toolbar label{font-size:12px}
+.features-toolbar select{font-size:12px;padding:10px}
+.gallery-results{margin:0 0 16px;color:#666;font-weight:600}
+#projectGallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}
+#projectGallery .project-card:nth-child(n){grid-column:auto}
+.project-card{border-radius:0;border:0;box-shadow:none;background:#fff;overflow:visible}
+.project-card:hover{box-shadow:none}
+.project-image{border-radius:0;overflow:hidden;width:100%}
+.project-image img{height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center 60%}
+.project-card:hover .project-image img{transform:scale(1.03)}
+.view-label{background:#202124df;color:white;border-left:3px solid #ff7900;right:0;bottom:0;padding:11px 12px}
+.gallery figcaption{padding:15px 0 18px;border-bottom:1px solid #e0e1e2;gap:6px}
+.gallery figcaption strong{font-size:22px;color:#202124;letter-spacing:-.5px}
+.gallery figcaption span{color:#6c6d70}
+.project-area{font-weight:600}
+.note{margin-top:24px;text-align:left;text-wrap:balance}
+.featured{background:#f4f4f5;border-top:1px solid #e4e4e5}
+.featured .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
+.featured .gallery:has(> :only-child) .project-card{grid-column:span 1}
+.featured .project-card{background:transparent}
+.about{background:#202124;border:0;gap:8%}
+.about .heading h2{font-size:clamp(30px,3.4vw,48px);color:white}
+#services{background:#fff}
+.services{grid-template-columns:1fr 1fr;gap:1px;background:#e1e2e4;border:1px solid #e1e2e4}
+.service{background:white;padding:26px 25px;display:grid;grid-template-columns:50px 1fr;grid-template-rows:auto auto;gap:4px 12px;border:0}
+.service .num{grid-row:span 2;align-self:start;font-size:25px}
+.service h3{font-size:21px;align-self:start;line-height:1.2}
+.service p{grid-column:2;font-size:14px;line-height:1.6}
+#design-process{background:#f4f4f5}
+.process-card,.review-card,.compare-card{border-top:3px solid #ff7900}
+.contact{border-top:0}
+.contact-inner{gap:6%;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.contact-numbers{font-weight:700}
+.contact-links .btn{border:1px solid #ff7900;color:#ffaf65}
+footer{background:#141517}
+@media(max-width:1050px){
+ header{padding:10px 3%}
+ .hero-content{padding-left:6%}
+ .portfolio-layout{grid-template-columns:210px minmax(0,1fr);gap:22px}
+ .gallery figcaption strong{font-size:19px}
+}
+@media(max-width:760px){
+ header{padding:8px 5%;border-bottom:2px solid #ff7900}
+ .brand img{width:48px;height:48px}
+ .brand-name{font-size:22px}
+ .hero{display:flex;flex-direction:column;min-height:0;padding:0}
+ .hero-visual{position:absolute;inset:0;height:100%}
+ .hero-visual:after{background:linear-gradient(0deg,#141517f5 0%,#141517cf 42%,#14151725 83%,#14151712 100%)}
+ .hero-content{justify-content:flex-end;min-height:560px;max-width:none;padding:150px 6% 74px}
+ .hero-content:before{margin-bottom:15px;width:42px}
+ .hero h1{font-size:clamp(43px,12vw,64px);margin:16px 0;max-width:12ch}
+ .hero p{font-size:14px}
+ .hero-actions{gap:14px;margin-top:18px}
+ .hero .btn{padding:13px 15px;font-size:11px}
+ .editorial-link{font-size:11px}
+ .hero-visual figcaption{max-width:90%;padding:8px 18px;z-index:1;left:auto;right:0}
+ .hero-visual figcaption strong{font-size:13px}
+ .hero-visual figcaption span{font-size:11px}
+ main>section{padding:44px 5%}
+ .portfolio-layout{grid-template-columns:1fr;gap:17px;padding-top:15px}
+ .filter-controls{padding:13px;border-top-width:3px}
+ .filter-bar{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .filter-button{width:auto;font-size:11px;padding:0 10px}
+ .features-toolbar{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #projectGallery,.featured .gallery,.featured .gallery:has(> :only-child){grid-template-columns:1fr;gap:22px}
+ .project-image img,.featured .gallery:has(> :only-child) .project-image img{height:auto;aspect-ratio:3/2}
+ .gallery figcaption{padding:13px 0 15px}
+ .gallery figcaption strong{font-size:21px}
+ .about{grid-template-columns:1fr;gap:20px}
+ .services{grid-template-columns:1fr}
+ .service{padding:20px}
+ .contact-inner{grid-template-columns:1fr;gap:24px}
+}
+@media(max-width:380px){.hero-content{padding-inline:5%}.hero .btn{padding:12px}.hero h1{font-size:40px}}
+
+
   </style>
 </head>
 <body>
@@ -243,13 +675,14 @@
         <span class="brand-slogan"><span>I</span>nspired <span>D</span>esign for <span>F</span>uture</span>
       </span>
     </a>
-    <nav aria-label="Main navigation">
+    <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNavigation" aria-label="Open navigation"><span></span><span></span><span></span></button>
+    <nav id="mainNavigation" aria-label="Main navigation">
       <a href="#home">HOME</a>
-      <a href="#about">ABOUT</a>
-      <a href="#services">SERVICES</a>
-      <a href="#featured" id="featuredNav" hidden>FEATURED</a>
-      <a href="#design-process" id="processNav" hidden>PROCESS</a>
       <a href="#projects">PROJECTS</a>
+      <a href="#featured" id="featuredNav" hidden>FEATURED</a>
+      <a href="#about">STUDIO</a>
+      <a href="#services">EXPERTISE</a>
+      <a href="#design-process" id="processNav" hidden>PROCESS</a>
       <a href="#comparisons" id="compareNav" hidden>BEFORE &amp; AFTER</a>
       <a href="#testimonials" id="reviewsNav" hidden>REVIEWS</a>
       <a href="#contact">CONTACT</a>
@@ -259,21 +692,58 @@
   <main>
     <section class="hero" id="home">
       <div class="hero-content">
-        <div class="eyebrow">ARCHITECTURE • DESIGN • VISUALIZATION</div>
-        <h1 id="heroHeading">DESIGNING<br>YOUR DREAMS.</h1>
+        <div class="eyebrow">Architecture · Design · Visualization</div>
+        <h1 id="heroHeading">Designing your dreams.</h1>
         <p id="heroText">Creative architectural planning, modern 3D elevation design and beautiful interior visualization. We turn your ideas into inspiring, functional spaces.</p>
-        <a class="btn" href="#contact">START YOUR PROJECT</a>
+        <div class="hero-actions">
+          <a class="btn" href="#projects">EXPLORE PROJECTS &nbsp; ↗</a>
+          <a class="editorial-link" href="#contact">Start your project <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
+      <figure class="hero-visual" id="heroVisual">
+        <img id="heroImage" alt="SR Designers project" decoding="sync" fetchpriority="high" hidden>
+        <figcaption id="heroCaption" hidden><strong id="heroProjectName"></strong><span id="heroProjectLocation"></span></figcaption>
+      </figure>
     </section>
 
+    
+
+    <section class="projects" id="projects">
+      <div class="heading"><small>PORTFOLIO</small><h2>Our projects</h2>
+        <p class="section-intro" id="projectIntro">Explore selected residential design and visualization work. Our portfolio highlights a selection of projects from 166 completed projects.</p>
+      </div>
+      <div class="portfolio-layout"><div class="filter-controls" id="projectFilters" hidden>
+        <div class="filter-bar">
+          <label>Search projects<input type="search" id="projectSearch" placeholder="Name, client, location, area..."></label>
+          <button type="button" id="filterToggle" class="filter-button" aria-expanded="false" aria-controls="filterPanel">Filter projects <span aria-hidden="true">+</span></button>
+        </div>
+        <div class="features-toolbar" id="filterPanel" hidden>
+        <label>Category<select id="categoryFilter"><option value="">All categories</option></select></label>
+        <label>Year<select id="yearFilter"><option value="">All years</option></select></label>
+        <label>Project type<select id="typeFilter"><option value="">All types</option></select></label>
+        <label>Location<select id="locationFilter"><option value="">All locations</option></select></label>
+        <label>Built-up area<select id="areaFilter"><option value="">All sizes</option><option value="small">Under 1,500 sq. ft.</option><option value="medium">1,500–2,499 sq. ft.</option><option value="large">2,500 sq. ft. and above</option></select></label>
+        <label>Status<select id="statusFilter"><option value="">All statuses</option></select></label>
+        </div>
+      </div>
+      <div class="portfolio-results"><div class="gallery-results" id="galleryResults" hidden><span id="resultCount" aria-live="polite"></span><button class="small-action" type="button" id="clearFilters">Clear filters</button></div>
+      <div class="gallery" id="projectGallery">
+      </div>
+      <p class="note">Select a project to view its photographs, details and floor plans.</p></div></div>
+    </section>
+
+    <section class="featured" id="featured" hidden>
+      <div class="heading"><small>FEATURED WORK</small><h2>Featured Projects</h2></div>
+      <div class="gallery" id="featuredGallery"></div>
+    </section>
     <section class="about" id="about">
-      <div class="heading"><small>WHO WE ARE</small><h2>ABOUT SR DESIGNERS</h2></div>
+      <div class="heading"><small>THE STUDIO</small><h2>Thoughtful design for everyday living.</h2></div><div class="about-copy">
       <p id="aboutText">SR Designers is an architectural design studio based in Chettikulangara, Mavelikara, Kerala. We focus on creative design, thoughtful planning and detailed visualization to help clients bring their dream spaces to life.</p>
-      <p><strong id="aboutSlogan">Inspired Design for Future.</strong></p>
+      <p><strong id="aboutSlogan">Inspired Design for Future.</strong></p></div>
     </section>
 
     <section id="services">
-      <div class="heading"><small>WHAT WE DO</small><h2>OUR SERVICES</h2></div>
+      <div class="heading"><small>WHAT WE DO</small><h2>Our expertise</h2></div>
       <div class="services" id="serviceGrid">
         <article class="service"><div class="num">01</div><h3>2D Architectural Plans</h3><p>Professional floor plans and architectural drawings for residential and building projects.</p></article>
         <article class="service"><div class="num">02</div><h3>3D Exterior Design</h3><p>Modern and attractive 3D home elevation concepts to help you visualize your future home.</p></article>
@@ -282,50 +752,30 @@
       </div>
     </section>
 
-    <section class="featured" id="featured" hidden>
-      <div class="heading"><small>SELECTED HIGHLIGHTS</small><h2>Featured Projects</h2></div>
-      <div class="gallery" id="featuredGallery"></div>
-    </section>
     <section id="design-process" hidden>
       <div class="heading"><small>FROM IDEA TO REALITY</small><h2>Our Design Process</h2></div>
       <div class="process-grid" id="processGrid"></div>
-    </section>
-    <section class="projects" id="projects">
-      <div class="heading"><small>SELECTED WORKS</small><h2>OUR PROJECTS</h2>
-        <p class="section-intro" id="projectIntro">Explore selected residential design and visualization work. Our portfolio highlights a selection of projects from 166 completed projects.</p>
-      </div>
-      <div class="features-toolbar" id="projectFilters" hidden>
-        <label>Search projects<input type="search" id="projectSearch" placeholder="Name, client, location, area..."></label>
-        <label>Category<select id="categoryFilter"><option value="">All categories</option></select></label>
-        <label>Year<select id="yearFilter"><option value="">All years</option></select></label>
-        <label>Project type<select id="typeFilter"><option value="">All types</option></select></label>
-        <label>Location<select id="locationFilter"><option value="">All locations</option></select></label>
-        <label>Built-up area<select id="areaFilter"><option value="">All sizes</option><option value="small">Under 1,500 sq. ft.</option><option value="medium">1,500–2,499 sq. ft.</option><option value="large">2,500 sq. ft. and above</option></select></label>
-        <label>Status<select id="statusFilter"><option value="">All statuses</option></select></label>
-      </div>
-      <div class="gallery-results" id="galleryResults" hidden><span id="resultCount" aria-live="polite"></span><button class="small-action" type="button" id="clearFilters">Clear filters</button></div>
-      <div class="gallery" id="projectGallery">
-      </div>
-      <p class="note">Project images supplied by SR Designers. Select any project to view its details and gallery.</p>
     </section>
 
     <section id="comparisons" hidden>
       <div class="heading"><small>VISUALIZATION</small><h2>Before & After</h2><p class="section-intro">Move the slider to compare the two views.</p></div>
       <div class="compare-grid" id="compareGrid"></div>
     </section>
+
     <section id="testimonials" hidden>
       <div class="heading"><small>CLIENT EXPERIENCES</small><h2>Client Testimonials</h2></div>
       <div class="review-grid" id="reviewGrid"></div>
     </section>
+
     <section class="contact" id="contact">
-      <div class="heading"><small>GET IN TOUCH</small><h2>LET'S DESIGN YOUR DREAM</h2></div>
+      <div class="contact-inner"><div class="contact-details"><div class="heading"><small>GET IN TOUCH</small><h2>Let's design your dream.</h2></div>
       <p><strong id="contactName">SR DESIGNERS</strong></p>
       <p id="officeAddress">Saritha Nivas, Kaitha South,<br>Chettikulangara, Mavelikara,<br>Alappuzha, Kerala – 690106, India</p>
       <div class="contact-numbers" aria-label="Contact phone numbers"><a id="officePhone" href="tel:+919061665665">+91 9061 665 665</a><span id="secondaryPhoneWrap"><a id="officePhoneSecondary" href="tel:+918089665665">+91 8089 665 665</a></span></div>
-      <a class="btn" id="whatsappLink" href="https://wa.me/919061665665" target="_blank" rel="noopener">WHATSAPP US</a>
+      <div class="contact-links"><a class="btn" id="whatsappLink" href="https://wa.me/919061665665" target="_blank" rel="noopener">WHATSAPP US</a>
       <a class="btn" id="callLink" href="tel:+919061665665">CALL PRIMARY</a>
       <a class="btn" id="callLinkSecondary" href="tel:+918089665665">CALL SECONDARY</a>
-      <div class="social-links" id="socialLinks"></div>
+      </div><div class="social-links" id="socialLinks"></div></div>
       <form class="enquiry" id="enquiryForm">
         <h3>Tell us about your project</h3>
         <div class="enquiry-grid">
@@ -337,12 +787,11 @@
         </div>
         <button class="btn" type="submit">Continue to WhatsApp</button>
         <p class="form-note">Opens WhatsApp with your message, ready for you to review and send. No form data is stored on this website.</p>
-      </form>
-
+      </form></div>
     </section>
   </main>
 
-  <footer>© 2026 <strong>SR DESIGNERS</strong> · CHETTIKULANGARA<br>ARCHITECTURE • CREATIVITY • EXCELLENCE<br><button class="analytics-settings" id="analyticsSettings" type="button" hidden>Analytics preferences</button></footer>
+  <footer>© 2027 <strong>SR DESIGNERS</strong> · CHETTIKULANGARA<br>ARCHITECTURE • CREATIVITY • EXCELLENCE<br><button class="analytics-settings" id="analyticsSettings" type="button" hidden>Analytics preferences</button></footer>
 
 
   <a class="floating-wa" id="floatingWA" href="https://wa.me/919061665665" target="_blank" rel="noopener" aria-label="Contact SR Designers on WhatsApp">WhatsApp</a>
@@ -566,25 +1015,18 @@
         button.setAttribute('aria-label','View '+field(project.title));
         const url = getImages(project)[0];
         const placeholder = node('div','cms-no-photo','View project details');
-        if (url) {
-          const img = node('img'); img.alt = field(project.title);
-          setPreview(img,project,url,'thumb',() => img.replaceWith(placeholder));
-          button.append(img);
-        } else button.append(placeholder);
+        if(url){const img=node('img');img.alt=field(project.title);setPreview(img,project,url,'thumb',()=>img.replaceWith(placeholder));button.append(img);}
+        else button.append(placeholder);
         button.append(node('span','view-label','VIEW PROJECT ↗'));
-        button.addEventListener('click', () => open(project,button));
-        const caption = node('figcaption');
-        caption.append(node('strong','',field(project.title)));
-        if (field(project.category)) caption.append(node('span','',field(project.category)));
-        const info = node('div','project-info');
-        if(project.featured === true) info.append(node('span','project-tag','Featured project'));
-        for (const [label,key] of details) {
-          const value = field(project[key]);
-          if (!value) continue;
-          const p = node('p'); p.append(node('strong','',label+': '), document.createTextNode(value)); info.append(p);
-        }
-        card.append(button,caption,info);
-        if(projectLink(project)){const share=node('button','small-action project-share','Share project');share.type='button';share.addEventListener('click',()=>shareProject(project));card.append(share);}
+        button.addEventListener('click',()=>open(project,button));
+        const caption=node('figcaption'), titleRow=node('div','project-title-row');
+        titleRow.append(node('strong','',field(project.title)));
+        if(projectLink(project)){const share=node('button','project-share','Share ↗');share.type='button';share.setAttribute('aria-label','Share '+field(project.title));share.addEventListener('click',()=>shareProject(project));titleRow.append(share);}
+        caption.append(titleRow);
+        const meta=[field(project.category),field(project.location),field(project.year)].filter(Boolean).join(' · ');
+        if(meta)caption.append(node('span','',meta));
+        if(field(project.area))caption.append(node('span','project-area',field(project.area)));
+        card.append(button,caption);
         return card;
       }
       let siteSettings = {};
@@ -624,6 +1066,19 @@
         const link=byId(id); link.hidden=!url;
         if (url) link.href=url; else link.removeAttribute('href');
       }
+      function setHeroImage(url,fallback,title,location) {
+        const img=byId('heroImage'),caption=byId('heroCaption');
+        if(!url)return;
+        img.alt=title?title+' — architectural project':'SR Designers architectural project';
+        img.hidden=false;img.onerror=()=>{
+          if(fallback&&img.src!==fallback){img.src=fallback;}
+          else{img.onerror=null;img.hidden=true;caption.hidden=true;}
+        };
+        img.src=url;
+        byId('heroProjectName').textContent=title;
+        byId('heroProjectLocation').textContent=location;
+        caption.hidden=!title;
+      }
       function renderSettings(settings) {
         siteSettings = settings || {};
         const s=siteSettings;
@@ -632,8 +1087,8 @@
         setText('aboutText',s.about_text);setText('aboutSlogan',s.slogan);setText('projectIntro',s.projects_intro);
         setText('contactName',s.site_name);
         if(field(s.slogan)&&field(s.slogan)!=='Inspired Design for Future.')document.querySelector('.brand-slogan').textContent=field(s.slogan);
-        const hero=assetUrl(s.hero_preview)||assetUrl(s.hero_image);
-        if(hero) byId('home').style.backgroundImage='linear-gradient(90deg, rgba(25,25,25,.86), rgba(25,25,25,.25)), url('+JSON.stringify(hero)+')';
+        const heroOriginal=assetUrl(s.hero_image),hero=assetUrl(s.hero_preview)||heroOriginal;
+        if(hero) setHeroImage(hero,heroOriginal,'','');
         if(Array.isArray(s.services)&&s.services.some(r=>r&&field(r.title))) renderSteps(s.services,byId('serviceGrid'),'service');
         const process=Array.isArray(s.process)?s.process:[];
         renderSteps(process,byId('processGrid'),'process-card');
@@ -754,6 +1209,10 @@
       }
       function initProjects(projects){
         allProjects=projects.filter(p=>p&&field(p.title));
+        if(!assetUrl(siteSettings.hero_image)){
+          const heroProject=allProjects.find(p=>p.featured===true&&getGalleryGroups(p).photos.length)||allProjects.find(p=>getGalleryGroups(p).photos.length);
+          if(heroProject){const original=getGalleryGroups(heroProject).photos[0];setHeroImage(variant(heroProject,original,'display'),original,field(heroProject.title),field(heroProject.location));}
+        }
         for(const [id,key] of filterKeys){
           const select=byId(id);
           const values=[...new Set(allProjects.map(p=>field(p[key])).filter(Boolean))];
@@ -786,6 +1245,17 @@
           initProjects(projects);
         } catch(error) { console.warn('CMS projects could not be loaded.',error); grid.append(node('p','note','Projects are temporarily unavailable. Please refresh the page.')); }
       }
+      const menuToggle=byId('menuToggle'),navigation=byId('mainNavigation');
+      function setMenu(open){navigation.classList.toggle('is-open',open);menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');}
+      menuToggle.addEventListener('click',()=>setMenu(menuToggle.getAttribute('aria-expanded')!=='true'));
+      navigation.addEventListener('click',event=>{if(event.target.closest('a'))setMenu(false);});
+      menuToggle.addEventListener('keydown',event=>{if(event.key==='Escape')setMenu(false);});
+      const filterToggle=byId('filterToggle'),filterPanel=byId('filterPanel');
+      filterToggle.addEventListener('click',()=>{
+        const expanded=filterToggle.getAttribute('aria-expanded')==='true';
+        filterToggle.setAttribute('aria-expanded',String(!expanded));filterPanel.hidden=expanded;
+        filterToggle.textContent=expanded?'Filter projects +':'Hide filters −';
+      });
       loadProjects();
     })();
   </script>
