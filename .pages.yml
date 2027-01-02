@@ -174,7 +174,13 @@ content:
           unique: true
       - {name: slogan, label: Studio slogan, type: string}
       - {name: about_text, label: About us, type: text}
-      - {name: projects_intro, label: Portfolio introduction, type: text}
+      - name: completed_projects
+        label: Number of Completed Projects
+        description: Enter only the project count. The website automatically inserts it into the Our Projects introduction.
+        type: number
+        default: 166
+        options:
+          min: 0
       - name: services
         label: Services
         type: object
