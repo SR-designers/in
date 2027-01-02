@@ -1,0 +1,77 @@
+SR DESIGNERS - COMPLETE WEBSITE UPGRADE
+=====================================
+
+This package is for https://github.com/SR-designers/in (main branch).
+It preserves your existing project data, photos, full-screen viewer, PDF page
+selection and automatic WebP optimization. No existing project assets or
+content/projects files are included or need to be deleted.
+
+INSTALLATION (GitHub)
+1. You may first download a backup of your repository using Code > Download ZIP.
+2. Open https://github.com/SR-designers/in/upload/main .
+   Upload index.html and the content folder (it contains ONLY two new files:
+   site-settings.yml and testimonials.yml). Upload into the repository root,
+   not into a new folder bearing the name of this ZIP. GitHub merges matching
+   folder paths. Do not delete content/projects or content/plan-pdfs.
+   If uploading the content folder does not work, open the repository's
+   content folder and upload the two YAML files directly into it.
+   Do not overwrite either of these two settings files if you already created
+   a customized version of them; merge their fields instead.
+3. Edit https://github.com/SR-designers/in/edit/main/.github/workflows/deploy.yml .
+   Open the extracted .github/workflows/deploy.yml with Notepad.
+   Copy the entire file, replace the entire GitHub editor contents and commit
+   directly to main.
+4. Edit https://github.com/SR-designers/in/edit/main/.pages.yml .
+   Open the extracted .pages.yml with Notepad. Copy the entire file, replace
+   the GitHub editor contents and commit directly to main.
+5. Open https://github.com/SR-designers/in/actions . Wait until the latest
+   deployment is successful, then refresh https://sr-designers.github.io/in/.
+   In Pages CMS, reopen repository in (main) to see the new menu items.
+
+PAGES CMS - WHAT TO EDIT
+* Projects: Add or edit project details as before. Optional new fields include
+  status, plot area, floors, bedrooms, architectural style and project type.
+  Tick Featured project on up to four projects to show them on the homepage.
+  Upload BOTH Before/Concept and After/Final images to any project to show its
+  interactive comparison. For best results use matching angles and aspect ratios.
+  Existing floor plan and PDF fields work as before. The page selection accepts
+  comma-separated numbers and ranges; leave blank for all pages up to 50.
+* Website Settings: Edit homepage image/text, about, services, design process,
+  office address, primary and secondary phone numbers, WhatsApp number, email, social media links,
+  Google Maps link, section on/off toggles and search engine metadata.
+  Use the real social profile links. Leave unavailable items blank.
+  Update the WhatsApp phone number in international format (digits only).
+* Client Testimonials: Add genuine client reviews to the list and save.
+  Use client photos only with permission. No reviews are fabricated.
+  Sections requiring content are hidden until suitable entries exist.
+* A project has its own share link after the build. Renaming the underlying
+  project YAML filename changes its generated URL, so avoid file renames.
+* Enquiry form opens WhatsApp with a prefilled message. The visitor must send it.
+  No enquiry data is stored by the website.
+* Floor plan originals and project photos are retained. WebP copies are generated
+  during deployment; full-screen photos link to originals when optimized.
+* Google Analytics: create a GA4 property and web data stream in your own account,
+  enter its G-... measurement ID in Website Settings. Analytics stays disabled
+  when blank, and visitors opt in before it loads. Review your privacy notice
+  for your deployment and intended audience.
+* Google Maps: use the office's verified Google Maps URL in Settings if you
+  have one; otherwise the website links to an address search (not a verified pin).
+* Custom domain: this package does not purchase or configure a domain. First set
+  up domain DNS and GitHub Pages settings, then update Public website URL in CMS.
+  Leave the current GitHub URL if you do not have a domain.
+* Sitemap: generated automatically at the deployed site URL plus sitemap.xml.
+  You may submit that link through Google Search Console; indexing is not guaranteed.
+  The package also generates per-project search and social sharing metadata.
+* Do not upload this instruction file to GitHub.
+
+No extra software is required on your computer. GitHub Actions installs and
+runs the required conversion tools, as in the previous update.
+
+VALIDATION
+A local test fixture verified the selected PDF pages, image preview generation,
+static share pages and sitemap. Browser checks at desktop and mobile sizes
+verified filtering, featured projects, design process, testimonials, comparison
+sliders, fullscreen project viewer, project details and individual share routes.
+The actual Pages CMS configuration UI and production deployment still need
+verification after the files are uploaded. Analytics and WhatsApp delivery require
+your real settings and are not tested against external accounts.
