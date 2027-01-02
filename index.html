@@ -687,6 +687,60 @@ footer strong{color:#343434}
 }
 
   .hero-main-button{display:block;width:100%;height:100%;border:0;padding:0;background:transparent;font:inherit}.hero-main-button:enabled{cursor:zoom-in}.hero-visual figcaption{pointer-events:none}.hero-main-button:focus-visible{outline-offset:-4px}
+/* Large photographic project cards, preserving the original homepage and CMS contact section */
+#projectGallery { display:grid;grid-template-columns:minmax(0,1fr);gap:30px; }
+#projectGallery .project-card:nth-child(n){grid-column:1;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:"photo info";background:#fff;border:1px solid #e2e2e2;border-radius:3px;overflow:hidden;box-shadow:0 4px 15px #20202007;align-items:stretch}
+#projectGallery .project-card:nth-child(even){grid-template-areas:"info photo";grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+#projectGallery .project-image{grid-area:photo;min-width:0;align-self:stretch;background:#ebebeb;min-height:100%;overflow:hidden;position:relative}
+#projectGallery .project-image img{display:block;width:100%;height:100%;min-height:360px;max-height:none;aspect-ratio:4/3;object-fit:cover;object-position:50% 64%}
+#projectGallery .project-image .cms-no-photo{min-height:360px;display:flex;align-items:center;justify-content:center}
+#projectGallery .project-card:hover{border-color:#dfaa78;box-shadow:0 7px 20px #2020200c}
+#projectGallery .project-card:hover .project-image img{transform:scale(1.015)}
+#projectGallery .gallery figcaption,#projectGallery figcaption{grid-area:info;min-width:0;display:flex;justify-content:center;align-items:start;padding:clamp(22px,3.1vw,44px);border:0;gap:0;align-self:stretch}
+#projectGallery .project-type-label{color:#ad5100;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700;margin-bottom:12px}
+#projectGallery .project-title-row{width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:17px}
+#projectGallery .project-title-row strong{font-size:clamp(25px,2.7vw,39px);font-weight:700;line-height:1.12;letter-spacing:-.85px;color:#2a2a2a}
+#projectGallery .project-share{margin-top:5px;font-size:11px}
+#projectGallery .project-facts{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 18px;border-top:1px solid #e8e8e8;padding-top:16px;margin:0}
+#projectGallery .project-fact{min-width:0;overflow-wrap:anywhere}
+#projectGallery .project-fact.wide{grid-column:1/-1}
+#projectGallery .project-fact dt{font-size:10px;text-transform:uppercase;letter-spacing:.55px;color:#757575;font-weight:650;margin:0 0 5px;line-height:1.25}
+#projectGallery .project-fact dd{font-size:14px;color:#353535;font-weight:500;line-height:1.4;margin:0}
+#projectGallery .project-view-details{border:0;border-bottom:2px solid #ea7200;background:none;color:#2a2a2a;padding:7px 0;margin-top:21px;font-size:12px;font-weight:700;cursor:pointer;text-align:left}
+#projectGallery .project-view-details:hover{color:#a54e00}
+#projectGallery .view-label{background:#ff7900;color:#202020;border:0;padding:11px 14px;letter-spacing:.45px;font-weight:800}
+#projectGallery .note{grid-column:1;text-align:left}
+#contact{background:#f7f7f7;color:#292929;border-top:1px solid #dedede}
+#contact .contact-inner{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr);gap:8%;align-items:start}
+#contact .contact-numbers{color:#2b2b2b;align-items:flex-start;display:flex;flex-direction:column;font-weight:700;gap:0}
+#contact .contact-numbers a{text-decoration:none!important}
+#contact .contact-links .btn{border:1px solid #d4d4d4;background:#fff;color:#373737}
+#contact .contact-links .btn:hover{color:#a34d00;border-color:#a34d00}
+#contact .enquiry{border:1px solid #dedede;background:#fff;border-radius:2px;padding:28px}
+#contact .enquiry h3{color:#292929;font-weight:700}
+#contact .enquiry .btn{background:#292a2b;border-color:#292a2b;color:#fff}
+#contact .enquiry .btn:hover{background:#444;border-color:#444}
+#contact .enquiry input,#contact .enquiry textarea,#contact .enquiry select{background:#f7f7f7;border:1px solid #dedede}
+@media(max-width:1050px){
+ #projectGallery .project-card:nth-child(n){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+ #projectGallery .project-card:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ #projectGallery .project-image img{min-height:340px}
+ #projectGallery figcaption{padding:23px}
+}
+@media(max-width:760px){
+ #projectGallery{gap:23px}
+ #projectGallery .project-card:nth-child(n){grid-template-columns:1fr;grid-template-areas:"photo" "info"}
+ #projectGallery .project-image{min-height:0}
+ #projectGallery .project-image img{height:auto;aspect-ratio:4/3;min-height:0;max-height:none}
+ #projectGallery .project-image .cms-no-photo{min-height:230px}
+ #projectGallery figcaption{padding:20px;gap:0}
+ #projectGallery .project-title-row strong{font-size:25px;line-height:1.16}
+ #projectGallery .project-facts{gap:12px 16px}
+ #projectGallery .project-fact dd{font-size:13px}
+ #contact .contact-inner{grid-template-columns:1fr;gap:25px}
+ #contact .enquiry{padding:20px}
+}
+
 </style>
 </head>
 <body>
@@ -1031,24 +1085,45 @@ footer strong{color:#343434}
       });
       dialog.addEventListener('click', event => { if (event.target === dialog) { const r=dialog.getBoundingClientRect(); if(event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom) dialog.close(); } });
       dialog.addEventListener('close', () => { document.body.style.overflow = previousOverflow; requestedOriginal = ''; originalLink.hidden = true; photo.removeAttribute('src'); thumbs.replaceChildren(); if(returnFocus) returnFocus.focus(); });
-      function makeCard(project) {
+      function makeCard(project, large=false) {
         const card = node('figure','project-card');
         const button = node('button','project-image');
         button.type = 'button';
         button.setAttribute('aria-label','View '+field(project.title));
         const url = getImages(project)[0];
         const placeholder = node('div','cms-no-photo','View project details');
-        if(url){const img=node('img');img.alt=field(project.title);setPreview(img,project,url,'thumb',()=>img.replaceWith(placeholder));button.append(img);}
+        if(url){const img=node('img');img.alt=field(project.title);setPreview(img,project,url,large?'display':'thumb',()=>img.replaceWith(placeholder));button.append(img);}
         else button.append(placeholder);
         button.append(node('span','view-label','VIEW PROJECT ↗'));
         button.addEventListener('click',()=>open(project,button));
         const caption=node('figcaption'), titleRow=node('div','project-title-row');
         titleRow.append(node('strong','',field(project.title)));
         if(projectLink(project)){const share=node('button','project-share','Share ↗');share.type='button';share.setAttribute('aria-label','Share '+field(project.title));share.addEventListener('click',()=>shareProject(project));titleRow.append(share);}
+        if(large){
+          if(field(project.category))caption.append(node('div','project-type-label',field(project.category)));
+          caption.append(titleRow);
+          const facts=node('dl','project-facts');
+          const rows=[
+            ['Client',project.client,true],
+            ['Location',project.location,true],
+            ['Completion year',project.year,false],
+            ['Built-up area',project.area,false],
+            ['Services provided',project.scope,true]
+          ];
+          for(const [label,value,wide] of rows){
+            const clean=field(value); if(!clean)continue;
+            const group=node('div',wide?'project-fact wide':'project-fact');
+            group.append(node('dt','',label),node('dd','',clean));facts.append(group);
+          }
+          if(facts.childElementCount)caption.append(facts);
+          const details=node('button','project-view-details','View photographs & project details ↗');
+          details.type='button';details.addEventListener('click',()=>open(project,details));caption.append(details);
+        }else{
         caption.append(titleRow);
         const meta=[field(project.category),field(project.location),field(project.year)].filter(Boolean).join(' · ');
         if(meta)caption.append(node('span','',meta));
         if(field(project.area))caption.append(node('span','project-area',field(project.area)));
+        }
         card.append(button,caption);
         return card;
       }
@@ -1226,7 +1301,7 @@ footer strong{color:#343434}
           if(selected){const n=areaSqFt(p.area);if(!Number.isFinite(n))return false;if(selected==='small'&&n>=1500||selected==='medium'&&(n<1500||n>=2500)||selected==='large'&&n<2500)return false;}
           return true;
         });
-        grid.replaceChildren(...shown.map(makeCard));
+        grid.replaceChildren(...shown.map(p=>makeCard(p,true)));
         byId('resultCount').textContent=shown.length+' of '+allProjects.length+' projects';
         if(!shown.length)grid.append(node('p','note','No projects match your search.'));
       }
@@ -1277,7 +1352,7 @@ footer strong{color:#343434}
         byId('clearFilters').onclick=()=>{byId('projectSearch').value='';for(const [id] of filterKeys)byId(id).value='';byId('areaFilter').value='';renderFiltered();};
         byId('projectFilters').hidden=false;byId('galleryResults').hidden=false;renderFiltered();
         const featured=allProjects.filter(p=>p.featured===true).slice(0,4);
-        byId('featuredGallery').replaceChildren(...featured.map(makeCard));
+        byId('featuredGallery').replaceChildren(...featured.map(p=>makeCard(p,false)));
         byId('featured').hidden=siteSettings.show_featured===false||!featured.length;
         byId('featuredNav').hidden=byId('featured').hidden;
         renderComparisons(allProjects);
