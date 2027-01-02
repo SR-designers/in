@@ -163,6 +163,15 @@ content:
         type: image
         options:
           media: project-images
+      - name: hero_slides
+        label: Homepage Slideshow Images
+        description: Select or upload up to 12 photographs. The slideshow follows their order. If empty, the existing homepage photograph is used.
+        type: image
+        options:
+          media: project-images
+          multiple:
+            max: 12
+          unique: true
       - {name: slogan, label: Studio slogan, type: string}
       - {name: about_text, label: About us, type: text}
       - {name: projects_intro, label: Portfolio introduction, type: text}
