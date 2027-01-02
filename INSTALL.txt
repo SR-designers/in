@@ -1,53 +1,20 @@
-SR DESIGNERS - FINAL WEBSITE UPDATE
-Repository: SR-designers/in | Branch: main
+SR DESIGNERS - EDITABLE COMPLETED PROJECTS COUNT
 
-This package updates the approved design and adds homepage slideshow selection
-to the existing CMS. It does not contain or overwrite your existing content or
-assets. Keep the existing logo, photos, all project entries and site settings.
+Update these three files in SR-designers/in, branch main:
+1. index.html (repository root)
+2. .pages.yml (repository root)
+3. .github/workflows/deploy.yml (replace the existing workflow in place)
 
-BEFORE UPDATING
-Download a backup of your current GitHub repository (Code > Download ZIP).
+Do NOT upload this instruction file, and do NOT replace or delete assets or
+content. Download a GitHub backup first. If you customized the CMS schema or
+workflow after the previous update, merge the completed_projects field instead
+of overwriting your customizations.
 
-STEP 1 - Update index.html
-Open https://github.com/SR-designers/in
-Code > Add file > Upload files. Drag only the extracted index.html to the
-repository root. Commit directly to main.
+After the latest GitHub Actions run shows a green tick, open Pages CMS,
+select repository in, branch main, and open Website Settings. Find the new
+Number of Completed Projects field. Enter the desired whole number (for example,
+170) and Save. Wait for the next successful deployment and refresh the website.
+The default is 166. An existing valid old count in Portfolio introduction is
+used as a fallback until you save a new count.
 
-STEP 2 - Update .pages.yml
-Open https://github.com/SR-designers/in/blob/main/.pages.yml
-Click the pencil (Edit). Open the extracted .pages.yml in Notepad, copy all
-its text, replace the GitHub editor contents, then Commit changes to main.
-If you have customized the existing schema beyond the previous upgrade, merge
-those additional customizations instead of overwriting them.
-
-STEP 3 - Update deploy.yml
-Open https://github.com/SR-designers/in/blob/main/.github/workflows/deploy.yml
-Click the pencil (Edit). Open the extracted .github/workflows/deploy.yml using
-Notepad, copy all its text, replace the GitHub editor contents, and commit.
-Do not create a second workflow. Do not change the GitHub Pages source.
-
-STEP 4 - Check deployment
-Open https://github.com/SR-designers/in/actions
-Wait for the latest run to show a green tick. Then visit
-https://sr-designers.github.io/in/
-Refresh with Ctrl + F5.
-
-STEP 5 - Choose the homepage slides
-Open https://app.pagescms.org/
-Select your in repository and main branch. Refresh if necessary.
-Open Website Settings and look for Homepage Slideshow Images.
-Select or upload up to 12 photographs in your preferred order. Save.
-Your existing deployment workflow will build optimized image previews and
-publish the slideshow. Slides change automatically every 5 seconds.
-If you do not choose images, the existing homepage image or first portfolio
-project is used.
-
-OFFICE MAP
-The default map points to SR Designers in Chettikulangara. If an older
-Office map URL has already been entered in Website Settings, update it to:
-https://www.google.com/maps/place/SR+Designers/@9.2236309,76.5085532,2062m/data=!3m1!1e3!4m14!1m7!3m6!1s0x3b061faf06db2d15:0x220d630b8b3745ad!2sSR+Designers!8m2!3d9.2236309!4d76.5085532!16s%2Fg%2F11h4_dd100!3m5!1s0x3b061faf06db2d15:0x220d630b8b3745ad!8m2!3d9.2236309!4d76.5085532!16s%2Fg%2F11h4_dd100?entry=ttu
-
-IMPORTANT
-No need to upload this INSTALL.txt or to upload a new content/assets folder.
-Do not delete your current files. Your project names, photos, PDF plans and
-other content remain in GitHub and are editable through Pages CMS.
+The rest of the Our Projects introductory sentence stays fixed.
