@@ -153,8 +153,12 @@ jobs:
                 continue;
               }
               const project = {};
-              for (const key of ['title','client','location','category','year','area','scope','description']) project[key] = field(data[key]);
+              const slug = file.name.replace(/\.ya?ml$/i,'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,75) || 'project';
+              project.id = slug + '-' + createHash('sha256').update(file.name).digest('hex').slice(0,8);
+              for (const key of ['title','client','location','category','year','area','scope','description','status','plot_area','floors','bedrooms','style','project_type','before_label','after_label']) project[key] = field(data[key]);
               project.cover = imagePath(data.cover);
+              project.before_image = imagePath(data.before_image);
+              project.after_image = imagePath(data.after_image);
               project.gallery = (Array.isArray(data.gallery) ? data.gallery : []).map(imagePath).filter(Boolean);
               const planImages = (Array.isArray(data.plans) ? data.plans : []).map(imagePath).filter(Boolean);
               const pdfFiles = Array.isArray(data.plan_pdfs) ? data.plan_pdfs.slice(0,5) : (field(data.plan_pdfs) ? [data.plan_pdfs] : []);
@@ -167,6 +171,150 @@ jobs:
           projects.sort((a,b) => Number(b.featured) - Number(a.featured) || (Number(b.year)||0) - (Number(a.year)||0) || a.title.localeCompare(b.title));
           fs.writeFileSync(path.join(output, 'projects.json'), JSON.stringify(projects, null, 2) + '\n');
           console.log('Built ' + projects.length + ' CMS project(s).');
+          // Public CMS-managed website settings and approved testimonials.
+          function readYaml(file, fallback) {
+            if (!fs.existsSync(file)) return fallback;
+            try { return parse(fs.readFileSync(file,'utf8').replace(/^\uFEFF/,'')) ?? fallback; }
+            catch(error) { console.warn('Unable to read '+file+': '+error.message); return fallback; }
+          }
+          const sourceSettings = readYaml('content/site-settings.yml',{});
+          const settings = {};
+          for(const k of ['site_name','hero_heading','hero_text','slogan','about_text','projects_intro','address','phone','phone_secondary','whatsapp','email','instagram','facebook','youtube','map_url','site_url','seo_title','seo_description','analytics_id']) {
+            if(Object.hasOwn(sourceSettings,k)) settings[k]=field(sourceSettings[k]);
+          }
+          settings.hero_image=imagePath(sourceSettings.hero_image);
+          for(const k of ['services','process']) if(Array.isArray(sourceSettings[k])) settings[k]=sourceSettings[k].filter(r=>r&&field(r.title)).map(r=>({title:field(r.title),description:field(r.description)}));
+          for(const k of ['show_featured','show_process','show_comparisons','show_testimonials','show_enquiry','show_floating_whatsapp']) if(typeof sourceSettings[k]==='boolean') settings[k]=sourceSettings[k];
+          const reviewSource=readYaml('content/testimonials.yml',[]);
+          const testimonials=(Array.isArray(reviewSource)?reviewSource:[]).filter(r=>r&&field(r.client)&&field(r.feedback)).map(r=>({client:field(r.client),project:field(r.project),feedback:field(r.feedback),rating:Math.min(5,Math.max(0,Number(r.rating)||0)),photo:imagePath(r.photo)}));
+          fs.writeFileSync(path.join(output,'site.json'),JSON.stringify({settings,testimonials},null,2)+'\n');
+          NODE
+
+      - name: Generate lightweight website image previews
+        run: |
+          if ! /usr/bin/python3 -c 'from PIL import Image' >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y python3-pil
+          fi
+          /usr/bin/python3 <<'PYTHON'
+          import json, hashlib, re
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          
+          site = Path('_site')
+          projects_file = site / 'projects.json'
+          projects = json.loads(projects_file.read_text(encoding='utf-8'))
+          output = site / 'assets/projects/web-previews'
+          output.mkdir(parents=True, exist_ok=True)
+          legacy_plan = re.compile(r'(?:^|/)(?:PLAN-1\.png|project-01-floor-plan\.webp|project-02-plan-[12]\.png|project-04-plan-[12]\.png)$', re.I)
+          cache = {}
+          converted = 0
+          
+          def variants(source, display_needed):
+              global converted
+              cache_key = (source,display_needed)
+              if cache_key in cache:
+                  return cache[cache_key]
+              result = {}
+              try:
+                  if not isinstance(source, str) or not source.startswith('assets/projects/'):
+                      return result
+                  original = (site / source).resolve()
+                  if not original.is_relative_to((site/'assets/projects').resolve()) or not original.is_file():
+                      return result
+                  # Content-based filenames allow browsers to reuse previews until an image changes.
+                  key = hashlib.sha256(original.read_bytes()).hexdigest()[:32]
+                  with Image.open(original) as opened:
+                      img = ImageOps.exif_transpose(opened)
+                      if img.mode not in ('RGB','RGBA'):
+                          img = img.convert('RGBA' if 'transparency' in img.info else 'RGB')
+                      sizes = [('thumb',640,78)] + ([('display',1920,85)] if display_needed else [])
+                      for label, size, quality in sizes:
+                          dest = output / f'{key}-{label}.webp'
+                          if not dest.exists():
+                              resized = img.copy()
+                              resized.thumbnail((size,size),Image.Resampling.LANCZOS)
+                              resized.save(dest,'WEBP',quality=quality,method=4)
+                              resized.close()
+                          # Never serve a larger image than the original.
+                          if dest.stat().st_size < original.stat().st_size:
+                              result[label] = dest.relative_to(site).as_posix()
+                  if result:
+                      converted += 1
+              except Exception as exc:
+                  print(f'Preview skipped for {source!r}: {exc}')
+              cache[cache_key] = result
+              return result
+          
+          for project in projects:
+              raw = [project.get('cover'), *project.get('gallery',[]), *project.get('plans',[]), project.get('before_image'), project.get('after_image')]
+              plans = set(project.get('plans',[])) | {p for p in raw if isinstance(p,str) and legacy_plan.search(p)}
+              mapped = {}
+              for source in dict.fromkeys(p for p in raw if isinstance(p,str) and p):
+                  entry = dict(variants(source,source not in plans))
+                  if source in plans:
+                      # Floor plans keep their original resolution for linework and text.
+                      entry.pop('display',None)
+                  if entry:
+                      mapped[source] = entry
+              project['image_variants'] = mapped
+          projects_file.write_text(json.dumps(projects,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          site_file = site / 'site.json'
+          if site_file.exists():
+              data = json.loads(site_file.read_text(encoding='utf-8'))
+              settings = data.get('settings', {})
+              if settings.get('hero_image'):
+                  settings['hero_preview'] = variants(settings['hero_image'], True).get('display', settings['hero_image'])
+              for review in data.get('testimonials', []):
+                  if review.get('photo'):
+                      review['photo_preview'] = variants(review['photo'], False).get('thumb', review['photo'])
+              site_file.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print(f'Optimized previews for {converted} unique source images.')
+          PYTHON
+
+      - name: Generate project share pages and search metadata
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const output='_site';
+          const projects=JSON.parse(fs.readFileSync(path.join(output,'projects.json'),'utf8'));
+          const site=JSON.parse(fs.readFileSync(path.join(output,'site.json'),'utf8'));
+          const s=site.settings||{};
+          let root=new URL('https://sr-designers.github.io/in/');
+          try { const candidate=new URL(s.site_url); if(candidate.protocol==='https:'&&!candidate.username&&!candidate.password&&!candidate.search&&!candidate.hash) {candidate.pathname=candidate.pathname.replace(/\/*$/,'/'); root=candidate;} } catch {}
+          const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+          const publicImage=v=>{if(typeof v!=='string'||!v.startsWith('assets/projects/')||v.split('/').some(p=>!p||p==='.'||p==='..'||p.includes('\\')))return '';return new URL(v.split('/').map(encodeURIComponent).join('/'),root).href;};
+          const template=fs.readFileSync(path.join(output,'index.html'),'utf8');
+          const title=s.seo_title||'SR Designers | Architectural Design and 3D Visualization';
+          const description=s.seo_description||'Architectural planning, 3D design and visualization in Chettikulangara, Kerala.';
+          function html(meta,project) {
+            let result=template.replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+escape(meta.title)+'</title>').replace(/<meta name="description"[^>]*>/,()=>'<meta name="description" content="'+escape(meta.description)+'">');
+            const tags=['<link rel="canonical" href="'+escape(meta.url)+'">','<meta property="og:type" content="website">','<meta property="og:title" content="'+escape(meta.title)+'">','<meta property="og:description" content="'+escape(meta.description)+'">','<meta property="og:url" content="'+escape(meta.url)+'">','<meta name="twitter:card" content="summary_large_image">'];
+            if(meta.image)tags.push('<meta property="og:image" content="'+escape(meta.image)+'">','<meta name="twitter:image" content="'+escape(meta.image)+'">');
+            if(project)tags.push('<base href="../../">');
+            result=result.replace('</head>',()=>tags.join('\n')+'\n</head>');
+            if(project){
+              const details=[['Client',project.client],['Location',project.location],['Category',project.category],['Year',project.year],['Built-up area',project.area],['Services',project.scope]].filter(x=>x[1]).map(x=>'<p><strong>'+escape(x[0])+':</strong> '+escape(x[1])+'</p>').join('');
+              result=result.replace('<body>',()=>'<body data-project="'+escape(project.id)+'"><noscript><section><h1>'+escape(project.title)+'</h1>'+details+'<p>'+escape(project.description)+'</p></section></noscript>');
+            }
+            return result;
+          }
+          const rootImage=publicImage(s.hero_preview||s.hero_image||(projects[0]?.image_variants?.[projects[0]?.cover]?.display)||projects[0]?.cover);
+          fs.writeFileSync(path.join(output,'index.html'),html({title,description,url:root.href,image:rootImage}));
+          const urls=[root.href];
+          for(const p of projects) {
+            if(!/^[a-z0-9-]+$/.test(p.id))continue;
+            const url=new URL('projects/'+p.id+'/',root).href;
+            const image=publicImage(p.image_variants?.[p.cover]?.display||p.cover||p.gallery?.[0]);
+            const summary=String(p.description||[p.category,p.location,p.area,p.scope].filter(Boolean).join(' · ')||description).replace(/\s+/g,' ').trim().slice(0,240);
+            const dir=path.join(output,'projects',p.id);fs.mkdirSync(dir,{recursive:true});
+            fs.writeFileSync(path.join(dir,'index.html'),html({title:p.title+' | '+(s.site_name||'SR Designers'),description:summary,url,image},p));
+            urls.push(url);
+          }
+          fs.writeFileSync(path.join(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>'  <url><loc>'+escape(url)+'</loc></url>').join('\n')+'\n</urlset>\n');
+          fs.writeFileSync(path.join(output,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+new URL('sitemap.xml',root).href+'\n');
+          console.log('Created '+urls.length+' shareable URLs and sitemap.');
           NODE
 
       - name: Upload website artifact
