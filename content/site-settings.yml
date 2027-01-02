@@ -1,18 +1,38 @@
 site_name: SR Designers
 hero_heading: Designing your dreams.
-hero_text: Creative architectural planning, modern 3D elevation design and beautiful interior visualization. We turn your ideas into inspiring, functional spaces.
-about_text: SR Designers is an architectural design studio based in Chettikulangara, Mavelikara, Kerala. We focus on creative design, thoughtful planning and detailed visualization to help clients bring their dream spaces to life.
+hero_text: >-
+  Creative architectural planning, modern 3D elevation design and beautiful
+  interior visualization. We turn your ideas into inspiring, functional spaces.
+hero_image: /assets/projects/113.png
+hero_slides:
+  - /assets/projects/162.png
+  - /assets/projects/052.png
+  - /assets/projects/154.png
 slogan: Inspired Design for Future.
-projects_intro: Explore selected residential design and visualization work. Our portfolio highlights a selection of projects from 166 completed projects.
+about_text: >-
+  SR Designers is an architectural design studio based in Chettikulangara,
+  Mavelikara, Kerala. We focus on creative design, thoughtful planning and
+  detailed visualization to help clients bring their dream spaces to life.
+projects_intro: >-
+  Explore selected residential design and visualization work. Our portfolio
+  highlights a selection of projects from 166 completed projects.
 services:
   - title: 2D Architectural Plans
-    description: Professional floor plans and architectural drawings for residential and building projects.
+    description: >-
+      Professional floor plans and architectural drawings for residential and
+      building projects.
   - title: 3D Exterior Design
-    description: Modern and attractive 3D home elevation concepts to help you visualize your future home.
+    description: >-
+      Modern and attractive 3D home elevation concepts to help you visualize
+      your future home.
   - title: Interior Design
-    description: Thoughtful interior concepts designed around comfort, function and your preferred style.
+    description: >-
+      Thoughtful interior concepts designed around comfort, function and your
+      preferred style.
   - title: 3D Visualization
-    description: Realistic architectural visual presentations that bring design ideas to life.
+    description: >-
+      Realistic architectural visual presentations that bring design ideas to
+      life.
 process:
   - title: Client Consultation
     description: Understanding your requirements, preferences and budget.
@@ -25,21 +45,20 @@ process:
   - title: Execution Support
     description: Construction support where included in the agreed scope.
 address: |-
-  Saritha Nivas, Kaitha South,
+  Thuruthiyil, Kaitha South,
   Chettikulangara, Mavelikara,
   Alappuzha, Kerala - 690106, India
-phone: '+91 9061 665 665'
-phone_secondary: '+91 8089 665 665'
-whatsapp: '919061665665'
-email: ''
-instagram: ''
-facebook: ''
-youtube: ''
-map_url: ''
-site_url: 'https://sr-designers.github.io/in/'
+phone: +91 9061 665665
+phone_secondary: +91 8089 665665
+whatsapp: "919061665665"
+email: srdesigners18@gmail.com
+map_url: https://maps.app.goo.gl/goza8xr6UDLAEiXv8
+site_url: https://sr-designers.github.io/in/
 seo_title: SR Designers | Architectural Design and 3D Visualization
-seo_description: SR Designers, Chettikulangara, Kerala - architectural planning, 2D floor plans, 3D exterior design, interiors and architectural visualization.
-analytics_id: ''
+seo_description: >-
+  SR Designers, Chettikulangara, Kerala - architectural planning, 2D floor
+  plans, 3D exterior design, interiors and architectural visualization.
+analytics_id: G-0Q2DEMCS45
 show_featured: true
 show_process: true
 show_comparisons: true
