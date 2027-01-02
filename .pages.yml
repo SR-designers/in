@@ -110,3 +110,123 @@ content:
         label: Featured project
         type: boolean
         default: false
+      - name: plot_area
+        label: Plot area (include unit)
+        type: string
+      - name: floors
+        label: Number of floors (e.g. G+1)
+        type: string
+      - name: bedrooms
+        label: Bedrooms
+        type: number
+      - name: style
+        label: Architectural style
+        type: string
+      - name: status
+        label: Project status
+        type: select
+        options:
+          values: [Completed, Ongoing, Proposed]
+      - name: project_type
+        label: Project type
+        type: select
+        options:
+          values: [New construction, Extension, Renovation, Interior, Other]
+      - name: before_image
+        label: Before / concept image (optional)
+        type: image
+        options:
+          media: project-images
+      - name: after_image
+        label: After / final image (optional)
+        type: image
+        options:
+          media: project-images
+      - name: before_label
+        label: Before image caption
+        type: string
+      - name: after_label
+        label: After image caption
+        type: string
+
+  - name: site-settings
+    label: Website Settings
+    type: file
+    path: content/site-settings.yml
+    format: yaml
+    fields:
+      - {name: site_name, label: Business name, type: string}
+      - {name: hero_heading, label: Homepage headline, type: string}
+      - {name: hero_text, label: Homepage introduction, type: text}
+      - name: hero_image
+        label: Homepage background photograph (optional)
+        type: image
+        options:
+          media: project-images
+      - {name: slogan, label: Studio slogan, type: string}
+      - {name: about_text, label: About us, type: text}
+      - {name: projects_intro, label: Portfolio introduction, type: text}
+      - name: services
+        label: Services
+        type: object
+        list: true
+        fields:
+          - {name: title, label: Service name, type: string, required: true}
+          - {name: description, label: Description, type: text}
+      - name: process
+        label: Design process steps
+        type: object
+        list: true
+        fields:
+          - {name: title, label: Step title, type: string, required: true}
+          - {name: description, label: Description, type: text}
+      - {name: address, label: Office address, type: text}
+      - {name: phone, label: Primary phone number, type: string}
+      - {name: phone_secondary, label: Secondary phone number, type: string}
+      - name: whatsapp
+        label: WhatsApp number (international digits)
+        type: string
+        description: 'Example 919061665665, without spaces or plus sign.'
+      - {name: email, label: Email address (optional), type: string}
+      - {name: instagram, label: Instagram profile URL, type: string}
+      - {name: facebook, label: Facebook page URL, type: string}
+      - {name: youtube, label: YouTube channel URL, type: string}
+      - {name: map_url, label: Google Maps office link, type: string}
+      - name: site_url
+        label: Public website URL
+        type: string
+        description: 'Keep current GitHub Pages URL unless a custom domain has been configured in GitHub Pages and DNS.'
+      - {name: seo_title, label: Google search title, type: string}
+      - {name: seo_description, label: Google search description, type: text}
+      - name: analytics_id
+        label: Google Analytics measurement ID
+        type: string
+        description: 'Optional G-XXXXXXXXXX; analytics loads only if visitor chooses Allow analytics.'
+      - {name: show_featured, label: Show Featured Projects, type: boolean, default: true}
+      - {name: show_process, label: Show Design Process, type: boolean, default: true}
+      - {name: show_comparisons, label: Show Before and After Gallery, type: boolean, default: true}
+      - {name: show_testimonials, label: Show Client Testimonials, type: boolean, default: true}
+      - {name: show_enquiry, label: Show Enquiry Form, type: boolean, default: true}
+      - {name: show_floating_whatsapp, label: Show floating WhatsApp button, type: boolean, default: true}
+
+  - name: testimonials
+    label: Client Testimonials
+    type: file
+    path: content/testimonials.yml
+    format: yaml
+    list: true
+    fields:
+      - {name: client, label: Client name, type: string, required: true}
+      - {name: project, label: Project name, type: string}
+      - {name: feedback, label: Client feedback, type: text, required: true}
+      - name: rating
+        label: Star rating (1 to 5)
+        type: number
+        options:
+          min: 1
+          max: 5
+      - name: photo
+        label: Client photograph (optional, with permission)
+        type: image
+        options:
+          media: project-images
